@@ -50,15 +50,27 @@ namespace SpaceFab.Fabrication.Microgames
             SputterMicrogameUtility.ShowMirrorHighlight(deltaTime);
             float angle = state.SputterHeadAnchor.eulerAngles.z;
             float rotationSpeed = 15f;
+            bool isRotating = false;
 
             if (Game.Input.IsKeyDown(FabricationConsts.Left0) || Game.Input.IsKeyDown(FabricationConsts.Left1))
             {
                 angle = Mathf.Min(90f, angle + deltaTime * rotationSpeed);
+                isRotating = true;
             }
             else if (Game.Input.IsKeyDown(FabricationConsts.Right0) || Game.Input.IsKeyDown(FabricationConsts.Right1))
             {
                 angle = Mathf.Max(0f, angle - deltaTime * rotationSpeed);
+                isRotating = true;
             }
+
+            if (isRotating && !state.SfxPlaying) {
+                state.RotationSfx = Sfx.Play("Fabrication.Sputter.Rotate");
+                state.SfxPlaying = true;
+            } else if (!isRotating && state.SfxPlaying) {
+                Sfx.Stop(state.RotationSfx);
+                state.SfxPlaying = false;
+            }
+
             state.SputterHeadAnchor.rotation = Quaternion.Euler(0, 0, angle);
 
             // Spawn projectile on Activate press
@@ -117,6 +129,9 @@ namespace SpaceFab.Fabrication.Microgames
 
             if (state.SputterPattern.CompletelyFilled)
             {
+                Sfx.Stop(state.RotationSfx);
+                state.SfxPlaying = false;
+                
                 Find.State(out StationControlState stationState);
                 MicrogameStationInterfacerUtility.SignalCompleted(stationState.ActiveInterfacer);
             }

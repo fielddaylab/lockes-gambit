@@ -3785,6 +3785,7 @@ MonoBehaviour:
   MirrorHighlight: {fileID: 472059433}
   IsTrajectoryDisplayed: 0
   FlashTime: 0.18
+  SfxPlaying: 0
 --- !u!1 &1899582895
 GameObject:
   m_ObjectHideFlags: 0

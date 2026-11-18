@@ -1,5 +1,6 @@
 using BeauUtil.Debugger;
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.SharedState;
 using SpaceFab.Fabrication.Layout;
 using SpaceFab.Fabrication.Sequence;
@@ -40,6 +41,8 @@ namespace SpaceFab.Fabrication.Microgames
         public float FallSpeed;
 
         [NonSerialized] public bool InputAccepted;
+        [NonSerialized] public bool SfxPlaying;
+        [NonSerialized] public AudioHandle KeyDownSfx;
     }
 
     /// <summary>
@@ -87,6 +90,7 @@ namespace SpaceFab.Fabrication.Microgames
             state.Phase = PhotolithographyMicrogamePhase.Entering;
             state.IsActive = true;
             state.InputAccepted = false;
+            state.SfxPlaying = false;
             state.PhotolithographyUI.SetActive(true);
         }
 
@@ -106,6 +110,8 @@ namespace SpaceFab.Fabrication.Microgames
         {
             Find.State(out PhotolithographyMicrogameState state, out MicrogameCanvasState canvasState);
             state.Phase = PhotolithographyMicrogamePhase.Exiting;
+            Sfx.Stop(state.KeyDownSfx);
+            
             if (!completedNormally) { return; }
 
             MicrogameUtility.CommitStepPrecision(ComputePrecision());

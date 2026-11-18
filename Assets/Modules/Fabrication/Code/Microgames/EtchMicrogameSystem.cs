@@ -77,6 +77,10 @@ namespace SpaceFab.Fabrication.Microgames
             if (!state.InputAccepted)
                 return;
 
+            if (state.PlayerPoints.Count == 1) {
+                state.BeamSfx = Sfx.Play("Fabrication.Etch.Beam");
+            }
+
             Vector2 newDirection = state.Direction;
             if (Game.Input.IsKeyDown(FabricationConsts.Up0) || Game.Input.IsKeyDown(FabricationConsts.Up1))
                 newDirection = Vector2.up;
@@ -107,6 +111,8 @@ namespace SpaceFab.Fabrication.Microgames
 
             if (hitTurnCap || hitEdge)
             {
+                Sfx.Stop(state.BeamSfx);
+                
                 Find.State(out StationControlState stationState);
                 MicrogameStationInterfacerUtility.SignalCompleted(stationState.ActiveInterfacer);
                 return;

@@ -1,5 +1,6 @@
 using System;
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.SharedState;
 using FieldDay.UI;
 using SpaceFab.Fabrication.Layout;
@@ -36,6 +37,9 @@ namespace SpaceFab.Fabrication.Microgames
         [NonSerialized] public IonPatternData IonPattern;
 
         public IonMicrogamePhase Phase;
+
+        [NonSerialized] public AudioHandle FillSfx;
+        [NonSerialized] public bool SfxPlaying;
 
         public void OnDeregister()
         {
@@ -84,6 +88,7 @@ namespace SpaceFab.Fabrication.Microgames
 
             state.IonPattern.SetupRenderers(state.PointDensity, state.FillRadius);
             state.Phase = IonMicrogamePhase.Entering;
+            state.SfxPlaying = false;
         }
 
         public static void EnterComplete()

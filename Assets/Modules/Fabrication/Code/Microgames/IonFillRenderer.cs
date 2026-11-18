@@ -21,6 +21,7 @@ namespace SpaceFab.Fabrication.Microgames
         public Material IonMaterial;
 
         public bool IsRendering = false;
+        public bool IsPressed;
 
         public struct IonPoint
         {
@@ -78,6 +79,8 @@ namespace SpaceFab.Fabrication.Microgames
 
         public int ProcessWork()
         {
+            IsPressed = false;
+
             if (Game.Input.IsMouseDown(0))
             {
                 Vector2 mousePosition = Game.Rendering.PrimaryCamera.ScreenToWorldPoint(Input.mousePosition);
@@ -85,6 +88,8 @@ namespace SpaceFab.Fabrication.Microgames
 
                 if (hit.collider != null && hit.collider == m_BoxCollider)
                 {
+                    IsPressed = true;
+                    
                     // this is a direct lookup per point, which is less expensive
                     // Vector2 bottomLeft = hit.collider.bounds.min;
                     // Vector2 localClick = mousePosition - bottomLeft;

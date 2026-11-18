@@ -9,6 +9,7 @@ namespace SpaceFab.Fabrication.Microgames
         private int m_TotalPoints, m_FilledPoints;
 
         public bool CompletelyFilled => m_TotalPoints == m_FilledPoints;
+        public bool IsPressed;
 
         public void SetupRenderers(float density, float fillRadius)
         {
@@ -22,10 +23,12 @@ namespace SpaceFab.Fabrication.Microgames
         public void ProcessWork()
         {
             m_FilledPoints = 0;
+            IsPressed = false;
             
             foreach (var i in IonFillRenderers)
             {
                 m_FilledPoints += i.ProcessWork();
+                IsPressed |= i.IsPressed;
             }
         }
 

@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.SharedState;
 using SpaceFab.Fabrication.Layout;
 using SpaceFab.Fabrication.Sequence;
@@ -46,6 +47,9 @@ namespace SpaceFab.Fabrication.Microgames
 
         public bool IsTrajectoryDisplayed = false;
         public float FlashTime = 0.18f;
+
+        [NonSerialized] public AudioHandle RotationSfx;
+        public bool SfxPlaying;
 
         public void OnRegister()
         {
@@ -119,6 +123,7 @@ namespace SpaceFab.Fabrication.Microgames
 
             state.TrajectoryPreview.enabled = false;
             state.sputerHitImg.enabled = false;
+            state.SfxPlaying = false;
         }
 
         public static void EnterComplete()

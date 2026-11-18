@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Systems;
 using SpaceFab.Fabrication.Layout;
 using SpaceFab.Fabrication.StationControl;
@@ -59,6 +60,9 @@ namespace SpaceFab.Fabrication.Microgames
                 if (state.InputAccepted) state.IonPattern.ProcessWork();
                 if (state.IonPattern.CompletelyFilled)
                 {
+                    Sfx.Stop(state.FillSfx);
+                    state.SfxPlaying = false;
+                    
                     Find.State(out StationControlState stationState);
                     MicrogameStationInterfacerUtility.SignalCompleted(stationState.ActiveInterfacer);
                 }
@@ -72,7 +76,18 @@ namespace SpaceFab.Fabrication.Microgames
             state.DropperAnchor.position = mousePosition;
 
             // TODO: drive the Ion Implanter mechanics once defined.
-            if (state.InputAccepted) state.IonPattern.ProcessWork();
+            if (state.InputAccepted) {
+                state.IonPattern.ProcessWork();
+
+                if (state.IonPattern.IsPressed && !state.SfxPlaying) {
+                    state.FillSfx = Sfx.Play("Fabrication.Ion.Fill");
+                    state.SfxPlaying = true;
+                } else if (!state.IonPattern.IsPressed && state.SfxPlaying) {
+                    Sfx.Stop(state.FillSfx);
+                    state.SfxPlaying = false;
+                }
+            }
+
             if (state.IonPattern.CompletelyFilled)
             {
                 Find.State(out StationControlState stationState);

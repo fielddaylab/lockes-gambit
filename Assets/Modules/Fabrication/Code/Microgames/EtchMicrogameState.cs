@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.SharedState;
 using SpaceFab.Fabrication.Layout;
 using SpaceFab.Fabrication.Sequence;
@@ -41,6 +42,8 @@ namespace SpaceFab.Fabrication.Microgames
 
         [NonSerialized] public int PreviewVisibleCount;
         [NonSerialized] public float PreviewProgress;
+
+        [NonSerialized] public AudioHandle BeamSfx;
     }
 
     /// <summary>

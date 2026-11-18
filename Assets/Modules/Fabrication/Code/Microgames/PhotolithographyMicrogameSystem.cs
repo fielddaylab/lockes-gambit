@@ -1,4 +1,6 @@
+using BeauUtil.Debugger;
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Systems;
 using SpaceFab.Fabrication.Layout;
 using SpaceFab.Fabrication.StationControl;
@@ -47,26 +49,39 @@ namespace SpaceFab.Fabrication.Microgames
         {
             if (!state.InputAccepted) { return; }
 
+            bool anyKeyDown = false;
+
             float rotateSpeed = 120f;
             if (Game.Input.IsKeyDown(FabricationConsts.Left0) ||
                 Game.Input.IsKeyDown(FabricationConsts.Left1)) {
                 state.PhotomaskAngle += rotateSpeed * deltaTime;
+                anyKeyDown = true;
             }
 
             if (Game.Input.IsKeyDown(FabricationConsts.Right0) ||
                 Game.Input.IsKeyDown(FabricationConsts.Right1)) {
                 state.PhotomaskAngle -= rotateSpeed * deltaTime;
+                anyKeyDown = true;
             }
 
             if (Game.Input.IsKeyDown(FabricationConsts.Down0) ||
                 Game.Input.IsKeyDown(FabricationConsts.Down1)) {
                 state.FallSpeed = 1.5f;
+                anyKeyDown = true;
             } else {
                 state.FallSpeed = 0.5f;
             }
 
             state.PhotomaskAngle %= 360f;
             state.Photomask.transform.rotation = Quaternion.Euler(0f, 0f, state.PhotomaskAngle);
+
+            if (anyKeyDown && !state.SfxPlaying) {
+                state.KeyDownSfx = Sfx.Play("Fabrication.Photolithography.KeyDown");
+                state.SfxPlaying = true;
+            } else if (!anyKeyDown && state.SfxPlaying) {
+                Sfx.Stop(state.KeyDownSfx);
+                state.SfxPlaying = false;
+            }
 
             ProcessFalling(state, deltaTime);
         }
@@ -82,9 +97,14 @@ namespace SpaceFab.Fabrication.Microgames
             );
 
             float landingY = 0f;
-            if (state.PhotomaskY <= landingY)
+            if (state.PhotomaskY < landingY)
             {
                 state.PhotomaskY = landingY;
+                state.FallSpeed = 0f;
+                state.InputAccepted = false;
+                state.SfxPlaying = false;
+                Sfx.Stop(state.KeyDownSfx);
+                Sfx.Play("Fabrication.Photolithography.Exit");
 
                 Find.State(out StationControlState stationState);
                 MicrogameStationInterfacerUtility.SignalCompleted(stationState.ActiveInterfacer);
