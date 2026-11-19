@@ -19,11 +19,11 @@ MonoBehaviour:
   UnloadAfterPlayback: 0
   VolumeMultiplier: 1
   Volume:
-    Base: 0.2
+    Base: 0.4
     ModifierMin: 0
     ModifierMax: 0
   Pitch:
-    Base: 1
+    Base: -0.5
     ModifierMin: 0
     ModifierMax: 0
   Pan:

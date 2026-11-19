@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Fabrication.Ion.Fill
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: abe315fc44bf04c9581db544ede708b4, type: 3}
+  - {fileID: 8300000, guid: 85eea41a1c8c14a2daf23d36791e7e4b, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
@@ -34,7 +34,7 @@ MonoBehaviour:
     Base: 0
     ModifierMin: 0
     ModifierMax: 0
-  Loop: 1
+  Loop: 0
   RandomizeStartTime: 0
   RandomizePanSign: 0
   Bus:

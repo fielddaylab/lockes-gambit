@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Systems;
 using System.Collections;
 using System.Collections.Generic;
@@ -29,16 +30,27 @@ namespace SpaceFab.Fabrication {
 
             if (countdownState.IsCountingDown)
             {
+                int prevRoundedTime = countdownState.AccruedTime == 0 ? -1 : Mathf.FloorToInt(countdownState.AccruedTime);
+                
                 countdownState.AccruedTime += deltaTime;
 
                 int roundedTime = Mathf.FloorToInt(countdownState.AccruedTime);
                 if (roundedTime < 3)
                 {
+                    if (prevRoundedTime < roundedTime)
+                    {
+                        Sfx.Play("Fabrication.Countdown.Count");
+                    }
                     countdownState.CountDownText.text = (3 - roundedTime).ToString();
                 }
                 else
                 {
+                    if (prevRoundedTime < roundedTime)
+                    {
+                        Sfx.Play("Fabrication.Countdown.Go");
+                    }
                     countdownState.CountDownText.text = "GO!";
+                    countdownState.IsCountingDown = false;
                 }
             }
         }

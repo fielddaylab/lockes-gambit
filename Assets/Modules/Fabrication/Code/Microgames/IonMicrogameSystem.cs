@@ -60,9 +60,6 @@ namespace SpaceFab.Fabrication.Microgames
                 if (state.InputAccepted) state.IonPattern.ProcessWork();
                 if (state.IonPattern.CompletelyFilled)
                 {
-                    Sfx.Stop(state.FillSfx);
-                    state.SfxPlaying = false;
-                    
                     Find.State(out StationControlState stationState);
                     MicrogameStationInterfacerUtility.SignalCompleted(stationState.ActiveInterfacer);
                 }
@@ -79,13 +76,13 @@ namespace SpaceFab.Fabrication.Microgames
             if (state.InputAccepted) {
                 state.IonPattern.ProcessWork();
 
-                if (state.IonPattern.IsPressed && !state.SfxPlaying) {
-                    state.FillSfx = Sfx.Play("Fabrication.Ion.Fill");
-                    state.SfxPlaying = true;
-                } else if (!state.IonPattern.IsPressed && state.SfxPlaying) {
-                    Sfx.Stop(state.FillSfx);
-                    state.SfxPlaying = false;
-                }
+                // if (state.IonPattern.IsPressed && !state.SfxPlaying) {
+                //     state.FillSfx = Sfx.Play("Fabrication.Ion.Fill");
+                //     state.SfxPlaying = true;
+                // } else if (!state.IonPattern.IsPressed && state.SfxPlaying) {
+                //     Sfx.Stop(state.FillSfx);
+                //     state.SfxPlaying = false;
+                // }
             }
 
             if (state.IonPattern.CompletelyFilled)

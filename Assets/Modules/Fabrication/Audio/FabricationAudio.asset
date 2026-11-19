@@ -16,6 +16,9 @@ MonoBehaviour:
   m_FilterSearch: 
   m_GlobalAssets: []
   m_NamedAssets:
+  - {fileID: 11400000, guid: 88a6067ad1ddb475aaf1060e7db80316, type: 2}
+  - {fileID: 11400000, guid: d80ae3e84f2e04bd8a76107a9383a6e7, type: 2}
+  - {fileID: 11400000, guid: 92becb95c0e584aa38be4c847565e54d, type: 2}
   - {fileID: 11400000, guid: a64400218c3b24345a71a07ed5fca2b5, type: 2}
   - {fileID: 11400000, guid: 9f60d8341b588374281adc85c999b5cc, type: 2}
   - {fileID: 11400000, guid: e6c64ae4cd1383545bcf044b86dcbbe6, type: 2}

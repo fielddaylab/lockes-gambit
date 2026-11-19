@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Fabrication.Etch.Rotate
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: aea086b2cbf0d47dc96c12f6c50d917b, type: 3}
+  - {fileID: 8300000, guid: 3d16c4967337d43c28cc86b1da7ef244, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
   VolumeMultiplier: 1
   Volume:
-    Base: 0.5
+    Base: 0.2
     ModifierMin: 0
     ModifierMax: 0
   Pitch:

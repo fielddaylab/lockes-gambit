@@ -19,7 +19,7 @@ MonoBehaviour:
   UnloadAfterPlayback: 0
   VolumeMultiplier: 1
   Volume:
-    Base: 0.75
+    Base: 0.6
     ModifierMin: 0
     ModifierMax: 0
   Pitch:

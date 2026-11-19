@@ -2,6 +2,7 @@ using BeauRoutine;
 using BeauUtil;
 using BeauUtil.Debugger;
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.SharedState;
 using System;
 using System.Collections;
@@ -114,6 +115,7 @@ namespace SpaceFab.Fabrication.Sequence
             // 3. Stage 1 — wafer appears on the center card. CardBackground is disabled so only
             //    the wafer shows; the background "stamps" in during Stage 2. The slot's transform
             //    and CanvasGroup are reset here so a re-entrant call lands in a clean state.
+            Sfx.Play("Fabrication.Card.Appear");
             CompletionRecapCard centerCard = recapState.CardSlots[2];
             PopulateRecapCard(centerCard, steps, stepIndices[2], justCompletedIndex, lookup, waferLookup, recapState.UnknownStepId, sequenceState);
             if (centerCard.CardBackground != null) {
