@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Scripting;
 using FieldDay.SharedState;
 using FieldDay.UI;
@@ -68,6 +69,7 @@ namespace SpaceFab.Research {
                 return false;
             }
             BeginDrag(dragState, instance, null, ChamberSlotKind.Primary);
+            Sfx.Play("Research.Sample.Tray");
 
             using (var table = TempVarTable.Alloc())
             {
@@ -97,6 +99,8 @@ namespace SpaceFab.Research {
 
             ResearchSlotUtility.FillInSlot(interfacerState, slot, kindOpt.Value, null);
             BeginDrag(dragState, instance, slot, kindOpt.Value);
+            Sfx.Play("Research.Sample.Slot");
+
             using (var table = TempVarTable.Alloc()) {
                 table.Set("source", "slot");
                 ScriptUtility.Trigger(ResearchScriptTriggers.OnSampleLifted, table);
@@ -184,6 +188,8 @@ namespace SpaceFab.Research {
             }
             ResearchMaterialInstanceUtility.Release(pool, dragState.CurrentInstance);
             EndDrag(dragState);
+            Sfx.Play("Research.Sample.Tray");
+
             return true;
         }
 

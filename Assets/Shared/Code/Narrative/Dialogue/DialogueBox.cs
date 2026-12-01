@@ -1,6 +1,7 @@
 using BeauRoutine;
 using BeauUtil;
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Scripting;
 using FieldDay.UI;
 using FieldDay.UI.Animation;
@@ -111,6 +112,7 @@ namespace SpaceFab.Narrative {
         #region Animations
 
         protected override IEnumerator AnimateToOn() {
+            Sfx.Play("Overarching.Dialogue.Open");
             // TODO: Handle partially offscreen
             m_IsVisible = true;
 

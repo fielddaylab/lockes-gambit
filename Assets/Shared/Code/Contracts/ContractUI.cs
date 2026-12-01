@@ -8,6 +8,7 @@ using FieldDay.UI.Widgets;
 using SpaceFab.Save;
 using System;
 using BeauUtil.Debugger;
+using FieldDay.Audio;
 
 namespace SpaceFab {
     public class ContractUI : MonoBehaviour
@@ -127,6 +128,8 @@ namespace SpaceFab {
                     outline.color = typeConfig.Outline;
                 }
                 ui.TypeLabel.SetText(typeConfig.Label);
+
+                Sfx.Play("Contract.Selection.Open");
             }
         }
 
