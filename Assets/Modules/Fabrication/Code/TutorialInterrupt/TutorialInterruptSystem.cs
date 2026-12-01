@@ -51,6 +51,7 @@ namespace SpaceFab.Fabrication
             {
                 ShowPopup(stationState, canvasState);
                 timeState.IsPaused = true;
+                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
             }
 
             // On restart: resume the timer, reset the microgame to a fresh play state, and hide the popup.

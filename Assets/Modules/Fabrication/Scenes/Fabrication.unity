@@ -2160,8 +2160,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8aa1fd4731f4e344d8a4f7b632160a51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  DEBUG_FabricationLevel: {fileID: 11400000, guid: 38a047663027349d790b55a8307ece43, type: 2}
-  DEBUG_StationConfig: {fileID: 11400000, guid: 8194741d601bd4eeaba1aff2c6575903, type: 2}
+  DEBUG_FabricationLevel: {fileID: 11400000, guid: 9d9bf1c1d3f5f47eeb3e6f512b8ba762, type: 2}
+  DEBUG_StationConfig: {fileID: 11400000, guid: ea0115eea57357e4a88e4a628a1f8954, type: 2}
 --- !u!114 &879438738
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2479,6 +2479,10 @@ PrefabInstance:
     - target: {fileID: 3875635466893839724, guid: 3d915541ee8314e4393844d1f2eec9c1, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4006053134420901605, guid: 3d915541ee8314e4393844d1f2eec9c1, type: 3}
+      propertyPath: m_Testing
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5804591859698315470, guid: 3d915541ee8314e4393844d1f2eec9c1, type: 3}
       propertyPath: m_AnchorMax.y

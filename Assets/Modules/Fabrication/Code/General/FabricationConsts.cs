@@ -66,6 +66,13 @@ namespace SpaceFab.Fabrication
         public static readonly StringHash32 OnPreAttempt = "OnFabPreAttempt";
         public static readonly StringHash32 OnAttempt = "OnFabAttempt";
 
+        public static readonly StringHash32 OnTimerStart = "OnFabTimerStart";
+        public static readonly StringHash32 OnTimerStop = "OnFabTimerStop";
+        public static readonly StringHash32 OnWaferGenerated = "OnFabWaferGenerated";
+
+        public static readonly StringHash32 OnInstructionUpdated = "OnFabInstructionUpdated";
+
+        public static readonly StringHash32 OnLayerCompleted = "OnFabLayerCompleted";
         public static readonly StringHash32 OnMicrogameEntered = "OnMicrogameEntered";
 
         public static readonly StringHash32 OnStunned = "OnFabStunned";

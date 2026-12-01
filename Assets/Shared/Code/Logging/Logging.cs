@@ -8,6 +8,8 @@ using FieldDay.Vox;
 using OGD;
 using SpaceFab;
 using SpaceFab.Design;
+using SpaceFab.Fabrication;
+using SpaceFab.Fabrication.Sequence;
 using SpaceFab.Materials;
 using SpaceFab.Overarching;
 using SpaceFab.Research;
@@ -63,7 +65,6 @@ namespace SpaceFab.Logging
 
         public enum Material : byte
         {
-            //TODO: Add the material names in Research
             ALUMINUM,
             BORON,
             COPPER,
@@ -454,9 +455,11 @@ namespace SpaceFab.Logging
 
             // Fabrication
             SpacefabGame.Events
-                .Register(GameEvents.FabGenerateWafer, LogGenerateWafer)
-                .Register(GameEvents.FabTimeStart, LogTimerStart)
-                .Register<(string, bool)>(GameEvents.FabInstructionUpdated, (data) => LogInstructionUpdated(data.Item1, data.Item2))
+                .Register(FabricationScriptTriggers.OnWaferGenerated, LogGenerateWafer)
+                .Register(FabricationScriptTriggers.OnTimerStart, LogTimerStart)
+                .Register<float>(FabricationScriptTriggers.OnTimerStop, LogTimerStop)
+                .Register<SequenceChunk>(FabricationScriptTriggers.OnLayerCompleted, LogLayerCompleted)
+                .Register<(string, bool)>(FabricationScriptTriggers.OnInstructionUpdated, (data) => LogInstructionUpdated(data.Item1, data.Item2))
                 .Register(GameEvents.FabStationEnterBegin, (string stationId) => LogActivateStation(stationId))
                 .Register<(string, string)>(GameEvents.FabWrongStationAttempt, LogInvalidActivation)
                 .Register<(string, float, bool)>(GameEvents.FabMicrogameCompleted, (data) => LogStationComplete(data.Item1, data.Item2, data.Item3))
@@ -1295,7 +1298,48 @@ namespace SpaceFab.Logging
 
         private void LogTimerStart()
         {
-            using (m_Log.NewEvent("timer_start")) { } ;
+            Find.State(out TimeState timeState);
+            using (var e = m_Log.NewEvent("timer_start"))
+            {
+                e.Param("current_time", TimeStateUtility.GetElapsed(timeState));
+            }
+        }
+
+        private void LogTimerStop(float time)
+        {
+            using (var e = m_Log.NewEvent("timer_stop"))
+            {
+                e.Param("current_time", time);
+            }
+        }
+
+        private void LogLayerStarted(FabricationLayer layer, List<FabricationAction> actions, List<bool> stationVisible)
+        {
+
+        }
+
+        private void LogLayerCompleted(SequenceChunk chunk)
+        {
+            using(var e = m_Log.NewEvent("layer_completed"))
+            {
+                switch (chunk)
+                {
+                    case SequenceChunk.P:
+                        e.Param("layer_id", FabricationLayer.PTYPE.ToString());
+                        break;
+                    case SequenceChunk.N:
+                        e.Param("layer_id", FabricationLayer.NTYPE.ToString());
+                        break;
+                    case SequenceChunk.Metal:
+                        e.Param("layer_id", FabricationLayer.METAL.ToString());
+                        break;
+                    default:
+                        Log.Error("[Logging] Unrecognized fabrication layer.");
+                        break;
+                }
+
+
+                }
         }
 
         private void LogInstructionUpdated(string nextStation, bool isHidden)
@@ -1318,7 +1362,7 @@ namespace SpaceFab.Logging
             using (var e = m_Log.NewEvent("instruction_updated"))
             {
                 e.Param("next_station", nextStation);
-                e.Param("is_hidden", false); // TODO: set default to false for now
+                e.Param("is_hidden", false);
             }
         }
 

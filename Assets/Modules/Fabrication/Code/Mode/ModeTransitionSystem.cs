@@ -95,7 +95,7 @@ namespace SpaceFab.Fabrication {
             {
                 // start timer
                 Log.Msg("[ModeTransitionSystem] countdown completed. Moving to Attempt Mode");
-                SpacefabGame.Events.Dispatch(GameEvents.FabTimeStart);
+                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStart);
 
                 // update robot visual
                 RobotVisualsUtility.UpdateLayer(Find.State<RobotVisualsState>());

@@ -1,6 +1,7 @@
 using BeauUtil;
 using FieldDay;
 using SpaceFab.Fabrication.Movement;
+using SpaceFab.Research;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -96,6 +97,12 @@ namespace SpaceFab.Fabrication.Sequence
             if (sequenceState.CurrentStepIndex >= sequenceState.Level.Sequence.Steps.Length) {
                 sequenceState.Status = SequenceStatus.Completed;
                 Game.Events.Dispatch(GameEvents.FabSequenceCompleted);
+                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnLayerCompleted, EvtArgs.Create(step.Chunk));
+            }
+
+            else if (step.Chunk != sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].Chunk)
+            {
+                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnLayerCompleted, EvtArgs.Create(step.Chunk));
             }
 
             recapState.RecapJustCompletedIndex = justCompleted;

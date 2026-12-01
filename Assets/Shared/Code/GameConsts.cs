@@ -72,7 +72,6 @@ namespace SpaceFab
         // Fabrication: Station Control
         public static readonly StringHash32 FabStationArrived = "fab:station-arrived";
         public static readonly StringHash32 FabActivateStation = "fab:activate-station"; // Check conflicts with other consts
-        public static readonly StringHash32 FabInstructionUpdated = "fab:instruction-updated";
         public static readonly StringHash32 FabStationLeft = "fab:station-left";
         public static readonly StringHash32 FabStationEnterBegin = "fab:station-enter-begin";
         public static readonly StringHash32 FabMicrogameEntered = "fab:microgame-entered";
@@ -92,8 +91,6 @@ namespace SpaceFab
         public static readonly StringHash32 FabSucceeded = "fab:succeeded";
 
         // Fabrication: Sequence
-        public static readonly StringHash32 FabGenerateWafer = "fab:generate-wafer";
-        public static readonly StringHash32 FabTimeStart = "fab:time-start";
         public static readonly StringHash32 FabSequenceReset = "fab:sequence-reset";
         public static readonly StringHash32 FabSequenceStepCompleted = "fab:sequence-step-completed";
         public static readonly StringHash32 FabSequenceCompleted = "fab:sequence-completed";
