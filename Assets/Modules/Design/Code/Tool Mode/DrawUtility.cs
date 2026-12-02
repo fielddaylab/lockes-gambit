@@ -1,3 +1,4 @@
+using FieldDay.Audio;
 using SpaceFab.Design.Visuals;
 using UnityEngine;
 
@@ -10,11 +11,12 @@ namespace SpaceFab.Design
             if (cell.CellType == CellType.Input || cell.CellType == CellType.Output) return;
 
             cell.CellType = CellType.Metal;
+            Sfx.Play("Design.Draw.Node");
         }
 
         public static void DrawVia(ToolModeState toolModeState, GridStackState gridState, ref GridCell cell, Vector2Int gridPos)
         {
-            if (cell.CellType == CellType.Input || cell.CellType == CellType.Output) { return; }
+            if (cell.CellType == CellType.Input || cell.CellType == CellType.Output || cell.TransferType == TransferType.Via) { return; }
 
             StackLayer linkedLayerType = toolModeState.ActiveLayer == StackLayer.Metal ? StackLayer.Transistor : StackLayer.Metal;
             var linkedLayer = gridState.GridStack.GridLayers[(int)linkedLayerType];
@@ -31,11 +33,13 @@ namespace SpaceFab.Design
             int linkedEdgeIndex = toolModeState.ActiveLayer == StackLayer.Metal ? (int)EdgeDir.ASCEND : (int)EdgeDir.DESCEND;
             cell.Edges[cellEdgeIndex].EdgeState = EdgeState.Connected;
             linkedCell.Edges[linkedEdgeIndex].EdgeState = EdgeState.Connected;
+
+            Sfx.Play("Design.Draw.Connector");
         }
 
         public static void DrawGate(ToolModeState toolModeState, GridStackState gridState, ref GridCell cell, Vector2Int gridPos)
         {
-            if (cell.CellType == CellType.Input || cell.CellType == CellType.Output || !cell.TransferEraseable) { return; }
+            if (cell.CellType == CellType.Input || cell.CellType == CellType.Output || cell.CellType == CellType.Metal || !cell.TransferEraseable) { return; }
 
             StackLayer linkedLayerType = toolModeState.ActiveLayer == StackLayer.Metal ? StackLayer.Transistor : StackLayer.Metal;
             var linkedLayer = gridState.GridStack.GridLayers[(int)linkedLayerType];
@@ -48,6 +52,8 @@ namespace SpaceFab.Design
 
             cell.TransferType = toolModeState.ActiveLayer == StackLayer.Metal ? TransferType.GateAbove : TransferType.GateBelow;
             linkedCell.TransferType = toolModeState.ActiveLayer == StackLayer.Metal ? TransferType.GateBelow : TransferType.GateAbove;
+
+            Sfx.Play("Design.Draw.Connector");
         }
 
         public static void DragDrawNodeOfType(ToolModeState toolModeState, GridStackState gridState, VisualGridStackState visualState, CellType type, Vector2Int gridPos)
@@ -93,12 +99,14 @@ namespace SpaceFab.Design
             else
             {
                 toCell.CellType = type;
+                Sfx.Play("Design.Draw.Node");
             }
 
             // save changes
             GridLayerUtility.SetCellAndUpdateVisuals(visualState, layer, toolModeState.LastKnownDragCoord, fromCell);
             GridLayerUtility.SetCellAndUpdateVisuals(visualState, layer, gridPos, toCell);
-            }
+        }
+
         public static bool CanDrawNode(GridStackState gridState, StackLayer activeLayer, GridCell cell, Vector2Int gridPos)
         {
             if (cell.CellType == CellType.Input || cell.CellType == CellType.Output) return false;

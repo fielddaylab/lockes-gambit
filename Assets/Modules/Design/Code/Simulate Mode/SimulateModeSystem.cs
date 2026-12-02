@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Scripting;
 using FieldDay.Systems;
 using SpaceFab.Design.Visuals;
@@ -189,8 +190,6 @@ namespace SpaceFab.Design
                     outputs.Add(node.Coord);
                 }
             }
-
-            Debug.Log($"{inputs} \n {outputs}");
 
             SpacefabGame.Events.Dispatch(GameEvents.DesignSimRowStarted, EvtArgs.Box((inputs, outputs, runState.CurrentRow)));
             SimulateUIUtility.WriteRowInputs(uiState, runState.CurrentRow, currTest);
@@ -387,6 +386,12 @@ namespace SpaceFab.Design
                 table.Set("result", resultStr);
                 ScriptUtility.Trigger(DesignScriptTriggers.OnSingleTestComplete, table);
                 SpacefabGame.Events.Dispatch(GameEvents.DesignSimRowResolved, EvtArgs.Box((resultStr, runState.CurrentRow)));
+            }
+
+            if (verdict == TestRowVerdict.Correct) {
+                Sfx.Play("Design.Test.Success");
+            } else if (verdict == TestRowVerdict.Incorrect || verdict == TestRowVerdict.Unstable) {
+                Sfx.Play("Design.Test.Failure");
             }
 
             // Toggle-input mode: every Test click resolves a single row. Show the results panel

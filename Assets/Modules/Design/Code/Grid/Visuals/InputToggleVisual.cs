@@ -6,6 +6,7 @@ using SpaceFab.Onboarding;
 using System;
 using TMPro;
 using UnityEngine;
+using FieldDay.Audio;
 
 namespace SpaceFab.Design
 {
@@ -87,6 +88,7 @@ namespace SpaceFab.Design
         {
             if (!CellIndexStamped) { return; }
             InputToggleUtility.HandleToggleClick(CellIndex);
+            Sfx.Play("Design.Input.Toggle");
         }
     }
 }

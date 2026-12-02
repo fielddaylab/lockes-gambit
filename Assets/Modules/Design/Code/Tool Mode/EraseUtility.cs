@@ -1,4 +1,5 @@
 using FieldDay;
+using FieldDay.Audio;
 using SpaceFab.Design.Visuals;
 using System.Collections;
 using System.Collections.Generic;
@@ -43,6 +44,8 @@ namespace SpaceFab.Design
             {
                 visuals.VisualsNeedRefreshing = true;
             }
+
+            Sfx.Play("Design.Tool.Erase");
         }
 
         public static void EraseTransferData(ToolModeState toolModeState, GridStackState gridState, GridCell cell, Vector2Int gridPos, int currLayer)

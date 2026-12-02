@@ -606,6 +606,7 @@ MonoBehaviour:
   RectTransform: {fileID: 0}
   SpriteRenderer: {fileID: 4948607152485315806}
   Collider: {fileID: 0}
+  ColliderOverride: 0
 --- !u!1 &7682957549309628650
 GameObject:
   m_ObjectHideFlags: 0

@@ -513,3 +513,4 @@ MonoBehaviour:
   RectTransform: {fileID: 0}
   SpriteRenderer: {fileID: 8319559504741389975}
   Collider: {fileID: 0}
+  ColliderOverride: 0
