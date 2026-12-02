@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Fabrication.Countdown.Count
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: 3ae0793802d574c2698f6271ad9fc0a8, type: 3}
+  - {fileID: 8300000, guid: 7e8ab00d1aa954f8389c1343b36698b6, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 1
+  VolumeMultiplier: 0.25
   Volume:
-    Base: 0.5
+    Base: 1
     ModifierMin: 0
     ModifierMax: 0
   Pitch:

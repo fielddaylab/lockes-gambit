@@ -11,7 +11,7 @@ namespace SpaceFab.Design
             if (cell.CellType == CellType.Input || cell.CellType == CellType.Output) return;
 
             cell.CellType = CellType.Metal;
-            Sfx.Play("Design.Draw.Node");
+            Sfx.Play("Design.Draw.Metal");
         }
 
         public static void DrawVia(ToolModeState toolModeState, GridStackState gridState, ref GridCell cell, Vector2Int gridPos)
@@ -99,7 +99,7 @@ namespace SpaceFab.Design
             else
             {
                 toCell.CellType = type;
-                Sfx.Play("Design.Draw.Node");
+                Sfx.Play("Design.Draw.Dopant");
             }
 
             // save changes

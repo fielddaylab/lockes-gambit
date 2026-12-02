@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Supply.UI.Confirm
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: 170efb49f61254626b44f3ba9df2d1d1, type: 3}
+  - {fileID: 8300000, guid: e9659965306504ea08aa022e3ced59dd, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0

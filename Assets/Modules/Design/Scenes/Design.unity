@@ -247,7 +247,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 235312015138059070, guid: d3ff843d762a43c468353c65e057671b, type: 3}
       propertyPath: OnDown.m_HashValue
-      value: 1256304243
+      value: 1665630301
       objectReference: {fileID: 0}
     - target: {fileID: 235312015138059070, guid: d3ff843d762a43c468353c65e057671b, type: 3}
       propertyPath: OnClick.m_HashValue
@@ -255,7 +255,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 235312015138059070, guid: d3ff843d762a43c468353c65e057671b, type: 3}
       propertyPath: OnEnter.m_HashValue
-      value: 2753197488
+      value: 1565301338
       objectReference: {fileID: 0}
     - target: {fileID: 4250798132407775179, guid: d3ff843d762a43c468353c65e057671b, type: 3}
       propertyPath: m_Camera

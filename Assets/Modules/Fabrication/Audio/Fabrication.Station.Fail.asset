@@ -10,20 +10,20 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: dc4a12e31f72d6040a99115010bf0fe7, type: 3}
-  m_Name: Design.Test.Button
+  m_Name: Fabrication.Station.Fail
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: 60942593ee89d4d80b76245157c8dee2, type: 3}
+  - {fileID: 8300000, guid: 3cce588c41ee74d45a2dda38ff127348, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 1
+  VolumeMultiplier: 0.5
   Volume:
-    Base: 0.6
+    Base: 1
     ModifierMin: 0
     ModifierMax: 0
   Pitch:
-    Base: 1
+    Base: 0.5
     ModifierMin: 0
     ModifierMax: 0
   Pan:

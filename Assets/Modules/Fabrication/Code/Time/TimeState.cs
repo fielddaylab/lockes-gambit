@@ -23,7 +23,7 @@ namespace SpaceFab.Fabrication
 
         public void OnRegister()
         {
-            TimerText.text = "00.00";
+            TimerText.text = "000.00";
         }
 
         public void OnDeregister()

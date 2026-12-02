@@ -10050,6 +10050,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8536978911180952841, guid: ccb408836ce37bf4a9f5cb904f4dac7d, type: 3}
+      propertyPath: OnDown.m_HashValue
+      value: 1836433580
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536978911180952841, guid: ccb408836ce37bf4a9f5cb904f4dac7d, type: 3}
+      propertyPath: OnClick.m_HashValue
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8536978911180952841, guid: ccb408836ce37bf4a9f5cb904f4dac7d, type: 3}
+      propertyPath: OnEnter.m_HashValue
+      value: 1565301338
+      objectReference: {fileID: 0}
     - target: {fileID: 8617796828459687852, guid: ccb408836ce37bf4a9f5cb904f4dac7d, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -25.400002

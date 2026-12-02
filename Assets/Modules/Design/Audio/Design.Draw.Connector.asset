@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: Design.Draw.Connector
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: 403c74ab073b942e0aa59359506063c4, type: 3}
+  - {fileID: 8300000, guid: 3425fa848a18b4809b874901ef334b11, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
   VolumeMultiplier: 1
   Volume:
-    Base: 0.4
+    Base: 0.75
     ModifierMin: 0
     ModifierMax: 0
   Pitch:

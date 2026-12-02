@@ -248,6 +248,7 @@ namespace SpaceFab.Fabrication.StationControl {
             // popup and pauses the timer.
             if (verdict == MicrogameExitVerdict.Retry && Game.SharedState.Has<TutorialInterruptState>()) {
                 Find.State<TutorialInterruptState>().TutorialInterruptRequested = true;
+                Sfx.Play("Fabrication.Station.Fail");
             }
         }
 
