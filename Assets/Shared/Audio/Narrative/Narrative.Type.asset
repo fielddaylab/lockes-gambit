@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Narrative.Type
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: f9070a141deea0c48bac22fe1105e324, type: 3}
+  - {fileID: 8300000, guid: 14f3b2a440572bc44812596c5d5ac371, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 0.3
+  VolumeMultiplier: 1.5
   Volume:
     Base: 1
     ModifierMin: 0

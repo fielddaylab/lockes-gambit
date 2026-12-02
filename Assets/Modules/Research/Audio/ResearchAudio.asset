@@ -17,4 +17,6 @@ MonoBehaviour:
   m_GlobalAssets: []
   m_NamedAssets:
   - {fileID: 11400000, guid: 3594cc7e0281f4c499188e8b0184b663, type: 2}
+  - {fileID: 11400000, guid: 3c53d67ae96bda94eb47af61df26a678, type: 2}
+  - {fileID: 11400000, guid: 13028ad90fcafa04b9cf2d537db14380, type: 2}
   m_LiteAssets: []

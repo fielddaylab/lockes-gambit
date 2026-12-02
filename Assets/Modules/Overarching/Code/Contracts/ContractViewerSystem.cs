@@ -210,7 +210,7 @@ namespace SpaceFab.Overarching {
                 yield return null;
             }
 
-            // TODO: sfx
+            Sfx.Play("Contract.Selection.Sign");
             layout.Contract.SignatureImage.enabled = true;
             layout.Contract.SignatureImage.fillAmount = 0;
             yield return layout.Contract.SignatureImage.FillTo(1, 0.8f).Ease(Curve.Smooth);

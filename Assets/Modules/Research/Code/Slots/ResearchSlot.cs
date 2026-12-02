@@ -1,6 +1,7 @@
 using BeauRoutine;
 using BeauUtil.Variants;
 using FieldDay;
+using FieldDay.Audio;
 using FieldDay.Components;
 using FieldDay.Scripting;
 using FieldDay.UI;
@@ -98,6 +99,7 @@ namespace SpaceFab.Research {
                     } else if (kind == ChamberSlotKind.Secondary) {
                         ScriptUtility.WriteVariable(new TableKeyPair("research", "secondaryMaterial"), material.AssetId);
                     }
+                    Sfx.Play("Research.Sample.Slot");
 
                     using (var table = TempVarTable.Alloc()) {
                         table.Set("slotType", kind.ToString().ToLowerInvariant());
