@@ -11,6 +11,7 @@ using FieldDay.UI;
 using FieldDay.UI.Animation;
 using FieldDay.UI.Widgets;
 using FieldDay.World;
+using FieldDay.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -49,6 +50,7 @@ namespace SpaceFab.Supply {
             SupplyChainUtility.SetShipRowStatsActive(SelectedRow, true);
             SupplyChainUtility.ReflowShipList(this, true);
             PopAnim.Play(SelectedRow.LayoutOffset, PopAnim.Default);
+            Sfx.Play("Supply.Route.Start");
         }
 
         private void OnRouteEnded(SupplyRouteEventArgs evtArgs) {
@@ -63,6 +65,7 @@ namespace SpaceFab.Supply {
             SupplyChainUtility.SetShipRowStatsActive(SelectedRow, evtArgs.Stats.Time > 0);
             SelectedRow = null;
             SupplyChainUtility.ReflowShipList(this, true);
+            Sfx.Play("Supply.Route.End");
         }
     }
 

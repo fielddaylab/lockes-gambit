@@ -6,6 +6,7 @@ using FieldDay.Scripting;
 using FieldDay.SharedState;
 using FieldDay.Systems;
 using FieldDay.UI;
+using FieldDay.Audio;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -100,6 +101,7 @@ namespace SpaceFab.Supply {
                 if (node && node.Type != SupplyRouteNodeType.Home) {
                     SupplyRouteUtility.PopulateNodeDetailsDisplay(hoverState.DetailsDisplay, node);
                     GuiCommands.SetActive(hoverState.DetailsDisplay, true);
+                    Sfx.Play("Supply.Node.Hover");
                 } else {
                     GuiCommands.SetActive(hoverState.DetailsDisplay, false);
                 }

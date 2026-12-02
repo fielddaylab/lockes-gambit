@@ -5,6 +5,7 @@ using FieldDay;
 using FieldDay.Scripting;
 using FieldDay.SharedState;
 using FieldDay.Systems;
+using FieldDay.Audio;
 using System;
 using UnityEngine;
 
@@ -273,6 +274,7 @@ namespace SpaceFab.Supply {
             if ((previewStats.Flags & SupplyRouteResultFlags.ErrorMask) != 0) {
                 Log.Warn("Can't execute the action - warnings!");
                 // TODO: animation
+                Sfx.Play("Supply.Node.Fail");
                 return;
             }
 
@@ -312,9 +314,18 @@ namespace SpaceFab.Supply {
                 }
                 default: {
                     SupplyRouteUtility.UpdateRouteCollider(draw.RouteCollider, previewData);
-                    if (draw.HoverAction == SupplyRouteDrawAction.RemoveSegment) {
-                        Log.Msg("[SupplyRouteDrawingSystem] firing OnRouteSegmentDeleted");
-                        ScriptUtility.Trigger(SupplyScriptTriggers.OnRouteSegmentDeleted);
+                    switch (draw.HoverAction) {
+                        case SupplyRouteDrawAction.AddNonTerminalNode:
+                            Sfx.Play("Supply.Node.Add");
+                            break;
+                        case SupplyRouteDrawAction.RemoveLastNode:
+                            Sfx.Play("Supply.Node.Remove");
+                            break;
+                        case SupplyRouteDrawAction.RemoveSegment:
+                            Sfx.Play("Supply.Node.Remove");
+                            Log.Msg("[SupplyRouteDrawingSystem] firing OnRouteSegmentDeleted");
+                            ScriptUtility.Trigger(SupplyScriptTriggers.OnRouteSegmentDeleted);
+                            break;
                     }
                     break;
                 }
