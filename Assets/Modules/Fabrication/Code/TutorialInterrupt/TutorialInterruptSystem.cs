@@ -62,6 +62,7 @@ namespace SpaceFab.Fabrication
             {
                 interruptState.RestartButtonPressedThisFrame = false;
                 timeState.IsPaused = false;
+                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStart, TimeStateUtility.GetElapsed(timeState));
                 StationControlUtility.RestartMicrogame(stationState);
                 HidePopup(canvasState);
             }

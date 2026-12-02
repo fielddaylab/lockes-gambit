@@ -37,6 +37,7 @@ namespace SpaceFab.Fabrication {
             // setup
             if (contractState.ContractAssets) {
                 sequenceState.Level = contractState.ContractAssets.FabricationLevel;
+                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnAttempt, EvtArgs.Ref(contractState.ContractAssets.FabricationLevel.Sequence));
             }
             else {
                 if (DebugFlags.LaunchedFromThisScene) {

@@ -116,11 +116,10 @@ namespace SpaceFab.Fabrication.Sequence
                 return;
             }
 
-            string stationID = sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId.ToString();
+            SequenceStepID stationID = sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId;
             float accuracy = waferState.StepPrecisions[sequenceState.CurrentStepIndex];
-            bool isAutomated = false;
             // TODO: Dispatch isAutomated
-            SpacefabGame.Events.Dispatch(GameEvents.FabMicrogameCompleted, EvtArgs.Box((stationID, accuracy, isAutomated)));
+            SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnMicrogameCompleted, EvtArgs.Box((stationID, accuracy)));
 
             // 4. Verify the wafer ended in the step's expected postcondition snapshot. While the
             //    wafer model is scaffold-only, MatchesSnapshot returns true by default so the

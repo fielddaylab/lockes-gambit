@@ -119,6 +119,7 @@ namespace SpaceFab.Fabrication {
 
         static private void ProcessAttempt(ModeState modeState, SequenceState sequenceState, InterruptState interruptState, SequenceVisualsState visualsState, FabricationMinigameState fabState, StationControlState stationState)
         {
+            Find.State(out TimeState timeState);
             // TODO: poll for move into post-attempt
             if (sequenceState.Status == SequenceStatus.Completed && stationState.Phase == StationControlPhase.AtStation) // extra wait for final process step
             {
@@ -126,8 +127,9 @@ namespace SpaceFab.Fabrication {
                 ModeUtility.SetNewMode(modeState, LevelMode.PostAttempt);
                 Debug.Log("Fab minigame completed");
                 OnboardingStateUtility.SetEnabledGroup(Find.State<OnboardingLayoutState>().ControlsGroup, false);
-                SpacefabGame.Events.Dispatch(GameEvents.FabCompleted);
 
+                SpacefabGame.Events.Dispatch(GameEvents.FabCompleted);
+                if (!timeState.IsPaused) SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
                 GameLoop.SuspendUpdates(UpdateMasks.AttemptMask);
                 GameLoop.ResumeUpdates(UpdateMasks.PostAttemptMask);
             }
@@ -136,6 +138,7 @@ namespace SpaceFab.Fabrication {
             if (interruptState.ResetRequestedThisFrame)
             {
                 Log.Msg("[ModeTransitionSystem] Attempt reset. Moving to AttemptLeadIn Mode");
+                if (!timeState.IsPaused) SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
                 ResetUtility.ResetAttempt();
                 TransitionToAttemptLeadIn(modeState, sequenceState, visualsState, fabState);
             }

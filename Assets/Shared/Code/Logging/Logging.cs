@@ -455,14 +455,15 @@ namespace SpaceFab.Logging
 
             // Fabrication
             SpacefabGame.Events
+                .Register<FabricationSequence>(FabricationScriptTriggers.OnAttempt, LogFabricationBegin)
                 .Register(FabricationScriptTriggers.OnWaferGenerated, LogGenerateWafer)
                 .Register(FabricationScriptTriggers.OnTimerStart, LogTimerStart)
                 .Register<float>(FabricationScriptTriggers.OnTimerStop, LogTimerStop)
                 .Register<SequenceChunk>(FabricationScriptTriggers.OnLayerCompleted, LogLayerCompleted)
-                .Register<(string, bool)>(FabricationScriptTriggers.OnInstructionUpdated, (data) => LogInstructionUpdated(data.Item1, data.Item2))
-                .Register(GameEvents.FabStationEnterBegin, (string stationId) => LogActivateStation(stationId))
-                .Register<(string, string)>(GameEvents.FabWrongStationAttempt, LogInvalidActivation)
-                .Register<(string, float, bool)>(GameEvents.FabMicrogameCompleted, (data) => LogStationComplete(data.Item1, data.Item2, data.Item3))
+                .Register<(SequenceStepID, bool)>(FabricationScriptTriggers.OnInstructionUpdated, (data) => LogInstructionUpdated(data.Item1, data.Item2))
+                .Register< SequenceStepID>(FabricationScriptTriggers.OnStationActivated, LogActivateStation)
+                .Register<(SerializedHash32, SequenceStepID)>(FabricationScriptTriggers.OnStationInvalidActivated, (data) => LogInvalidActivation(data.Item1, data.Item2))
+                .Register<(SequenceStepID, float)>(FabricationScriptTriggers.OnMicrogameCompleted, (data) => LogStationComplete(data.Item1, data.Item2))
                 .Register(GameEvents.FabCompleted, LogFabricationComplete)
                 .Register<(float, float, int)>(GameEvents.FabSucceeded, (data) => LogFabricationSuccess(data.Item1, data.Item2, data.Item3));
 
@@ -1291,6 +1292,91 @@ namespace SpaceFab.Logging
 
         #region Fabrication
 
+        private Station? SequenceStepIdToStationId(SequenceStepID sequence)
+        {
+            switch (sequence)
+            {
+                case SequenceStepID.AddStencil_Oxide:
+                    return Station.FURNACE;
+                case SequenceStepID.ApplyResist:
+                    return Station.SPIN_COATER;
+                case SequenceStepID.DrawPattern:
+                    return Station.MASK_ALIGNER;
+                case SequenceStepID.EtchPattern:
+                    return Station.ETCHER;
+                case SequenceStepID.FillStencil_Dope:
+                    return Station.ION_IMPLANTER;
+                case SequenceStepID.FillStencil_Sputter:
+                    return Station.SPUTTERER;
+                default:
+                    Log.Error("[Logging] Unrecognized fabrication station");
+                    return null;
+            }
+        }
+
+        private Station? StationHashToStationId(StringHash32 id)
+        {
+            if (id == FabricationConsts.FURNACE_STATION_ID) return Station.FURNACE;
+            if (id == FabricationConsts.RESIST_STATION_ID) return Station.SPIN_COATER;
+            if (id == FabricationConsts.PHOTOLITHOGRAPHY_STATION_ID) return Station.MASK_ALIGNER;
+            if (id == FabricationConsts.ETCH_STATION_ID) return Station.ETCHER;
+            if (id == FabricationConsts.ION_STATION_ID) return Station.ION_IMPLANTER;
+            if (id == FabricationConsts.SPUTTER_STATION_ID) return Station.SPUTTERER;
+            if (id == FabricationConsts.DEFRAG_STATION_ID) return null;
+            Log.Error("[Logging] Unrecognized station id {0}", id);
+            return null;
+        }
+
+        private FabricationLayer? SequenceChunkToFabricationLayer(SequenceChunk chunk)
+        {
+            switch (chunk)
+            {
+                case SequenceChunk.P:
+                    return FabricationLayer.PTYPE;
+                case SequenceChunk.N:
+                    return FabricationLayer.NTYPE;
+                case SequenceChunk.Metal:
+                    return FabricationLayer.METAL;
+                default:
+                    Log.Error("[Logging] Unrecognized fabrication layer");
+                    return null;
+            }
+        }
+
+        private void LogFabricationBegin(FabricationSequence sequence)
+        {
+            HashSet<FabricationLayer?> layers = new HashSet<FabricationLayer?>();
+
+            m_JsonBuilder.Clear();
+            m_JsonBuilder.BeginArray();
+            foreach (var step in sequence.Steps)
+            {
+                m_JsonBuilder.Item(SequenceStepIdToStationId(step.StepId).ToString());
+                layers.Add(SequenceChunkToFabricationLayer(step.Chunk));
+            }
+            m_JsonBuilder.EndArray();
+            StringBuilder stationJSON = m_JsonBuilder.End();
+            stationJSON.Length -= 1;
+            string stations = stationJSON.ToString();
+
+            m_JsonBuilder.Clear();
+            m_JsonBuilder.BeginArray();
+            foreach (var l in layers)
+            {
+                m_JsonBuilder.Item(l.ToString());
+            }
+            m_JsonBuilder.EndArray();
+            StringBuilder layerJSON = m_JsonBuilder.End();
+            layerJSON.Length -= 1;
+            string layer = layerJSON.ToString();
+
+            using (var e = m_Log.NewEvent("fabrication_begin"))
+            {
+                e.Param("station_order", stations);
+                e.Param("layers", layer);
+            }
+        }
+
         private void LogGenerateWafer()
         {
             using (m_Log.NewEvent("generate_wafer")) { }
@@ -1342,69 +1428,47 @@ namespace SpaceFab.Logging
                 }
         }
 
-        private void LogInstructionUpdated(string nextStation, bool isHidden)
-        /*
-         "instruction_updated": {
-            "description": "When the instruction shown to the player is updated.",
-            "event_data": {
-                "next_station" : {
-                   "type" : "str",
-                   "description" : "The next station the player needs to complete, as indicated by the instruction."
-                },
-                "is_hidden" : {
-                   "type" : "bool",
-                   "description" : "Whether the instruction is currently hidden from the player or not."
-                }
-            }
-        }
-        */
+        private void LogInstructionUpdated(SequenceStepID nextStation, bool isHidden)
         {
             using (var e = m_Log.NewEvent("instruction_updated"))
             {
-                e.Param("next_station", nextStation);
+                e.Param("next_station", SequenceStepIdToStationId(nextStation).ToString());
                 e.Param("is_hidden", false);
             }
         }
 
-        private void LogActivateStation(string stationId)
+        private void LogActivateStation(SequenceStepID stationId)
         {
             using (var e = m_Log.NewEvent("activate_station"))
             {
-                e.Param("station_id", stationId);
+                e.Param("station_id", SequenceStepIdToStationId(stationId).ToString());
             }
         }
 
-        private void LogInvalidActivation((string, string) stationIds)
-        /*
-         "invalid_activation": {
-             "description": "When the player attempted to activate the wrong station.",
-             "event_data": {
-                "station_id" : {
-                   "type" : "str",
-                   "description" : "The ID of the station the player activated."
-                },
-                "next_station" : {
-                   "type" : "str",
-                   "description" : "The actual next station the player was supposed to activate."
-                }
-             }
-          }
-         */
+        private void LogInvalidActivation(SerializedHash32 currStation, SequenceStepID stepId)
         {
+
             using (var e = m_Log.NewEvent("invalid_activation"))
             {
-                e.Param("station_id", stationIds.Item1);
-                e.Param("next_station", stationIds.Item2);
+                e.Param("station_id", StationHashToStationId(currStation).ToString());
+                e.Param("next_station", SequenceStepIdToStationId(stepId).ToString());
             }
         }
 
-        private void LogStationComplete(string stationId, float accuracy, bool isAutomated)
+        private void LogStationComplete(SequenceStepID stationId, float accuracy)
         {
             using (var e = m_Log.NewEvent("station_complete"))
             {
-                e.Param("station_id", stationId);
+                e.Param("station_id", SequenceStepIdToStationId(stationId).ToString());
                 e.Param("accuracy", accuracy);
-                e.Param("is_automated", isAutomated); // TODO: set default to false for now
+            }
+        }
+
+        private void LogStationFailed(SequenceStepID stationId)
+        {
+            using (var e = m_Log.NewEvent("station_failed"))
+            {
+                e.Param("station_id", SequenceStepIdToStationId(stationId).ToString());
             }
         }
 
@@ -1416,13 +1480,13 @@ namespace SpaceFab.Logging
             using (m_Log.NewEvent("fabrication_complete")) { } ;
         }
 
-        private void LogUseAutomation(string stationId)
-        {
-            using (var e = m_Log.NewEvent("use_automation"))
-            {
-                e.Param("station_id", stationId);
-            }
-        }
+        //private void LogUseAutomation(string stationId)
+        //{
+        //    using (var e = m_Log.NewEvent("use_automation"))
+        //    {
+        //        e.Param("station_id", stationId);
+        //    }
+        //}
 
         private void LogFabricationSuccess(float accuracy, float time, int productionCycles)
         {

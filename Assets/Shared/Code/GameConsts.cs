@@ -73,9 +73,7 @@ namespace SpaceFab
         public static readonly StringHash32 FabStationArrived = "fab:station-arrived";
         public static readonly StringHash32 FabActivateStation = "fab:activate-station"; // Check conflicts with other consts
         public static readonly StringHash32 FabStationLeft = "fab:station-left";
-        public static readonly StringHash32 FabStationEnterBegin = "fab:station-enter-begin";
         public static readonly StringHash32 FabMicrogameEntered = "fab:microgame-entered";
-        public static readonly StringHash32 FabMicrogameCompleted = "fab:microgame-completed";
         public static readonly StringHash32 FabMicrogameCancelled = "fab:microgame-cancelled";
         // A completed microgame failed the Leaf precision gate; it is paused (no exit animation) awaiting
         // a restart. UI listens for this to show the restart panel.
@@ -83,7 +81,6 @@ namespace SpaceFab
         // A paused microgame was reset to a fresh play state via RestartMicrogame.
         public static readonly StringHash32 FabMicrogameRestarted = "fab:microgame-restarted";
         public static readonly StringHash32 FabStationExit = "fab:station-exit";
-        public static readonly StringHash32 FabWrongStationAttempt = "fab:wrong-station-attempt";
         public static readonly StringHash32 FabStunBegin = "fab:stun-begin";
         public static readonly StringHash32 FabStunEnd = "fab:stun-end";
 
