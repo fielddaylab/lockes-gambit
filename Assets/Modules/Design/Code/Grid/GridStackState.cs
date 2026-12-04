@@ -48,7 +48,7 @@ namespace SpaceFab.Design
             {
                 LoadCellConfig(ref gridStack, config.Cells[i]);
             }
-            SpacefabGame.Events.Dispatch(GameEvents.DeisgnGridSetup, EvtArgs.Ref(config));
+            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnLevelBegin, EvtArgs.Ref(config));
         }
 
         public static void LoadCellConfig(ref GridStack gridStack, GridCellConfig config)
@@ -233,7 +233,7 @@ namespace SpaceFab.Design
                     }
                 }
             }
-            SpacefabGame.Events.Dispatch(GameEvents.DesignGridCleared, EvtArgs.Box((Vector2Int.zero, "ClearAll")));
+            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridCleared, EvtArgs.Box((Vector2Int.zero, "ClearAll")));
         }
     }
 }

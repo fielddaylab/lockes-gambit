@@ -245,12 +245,6 @@ namespace SpaceFab.Logging
 
         private void UpdateDesignGridState(Vector2Int gridPos, string tool)
         {
-            //if (m_CurrentMinigame != Minigame.DESIGN)
-            //{
-            //    m_DesignGrid = null;
-            //    return;
-            //}
-            // initialize design grid for horizontal slice
             if (!m_DesignGrid.HasValue)
             {
                 var grid = new List<List<HashSet<ToolID>>>(DesignConsts.NUM_GRID_ROWS);
@@ -319,7 +313,8 @@ namespace SpaceFab.Logging
                 case "Output":
                     break;
                 default:
-                    throw new ArgumentException($"Unrecognized tool: {tool}");
+                    Log.Error("[Logging] Unrecognized tool.");
+                    break;
             }
             SubmitGameState();
         }
@@ -429,15 +424,15 @@ namespace SpaceFab.Logging
 
             // Design
             SpacefabGame.Events
-                .Register<GridStackConfig>(GameEvents.DeisgnGridSetup, LogDesignLevelBegin)
-                .Register<ToolType>(GameEvents.DesignToolSelected, LogSelectTool)
-                .Register<(GridCoord, string)>(GameEvents.DesignGridModified, (data) => LogFillGrid(data.Item1, data.Item2))
-                .Register<(Vector2Int, string)>(GameEvents.DesignGridCleared, (data) => UpdateDesignGridState(data.Item1, data.Item2))
-                .Register<(InputOutputNodeTypeFlags, FlowState)>(GameEvents.DesignInputToggled, (data) => LogToggleInput(data.Item1, data.Item2))
-                .Register<ToolbarLayer>(GameEvents.DesignSwitchedLayer, LogSwitchLayer)
+                .Register<GridStackConfig>(DesignScriptTriggers.OnLevelBegin, LogDesignLevelBegin)
+                .Register<ToolType>(DesignScriptTriggers.OnToolSelected, LogSelectTool)
+                .Register<(GridCoord, ToolType)>(DesignScriptTriggers.OnGridModified, (data) => LogFillGrid(data.Item1, data.Item2))
+                .Register<(Vector2Int, string)>(DesignScriptTriggers.OnGridCleared, (data) => UpdateDesignGridState(data.Item1, data.Item2))
+                .Register<(InputOutputNodeTypeFlags, FlowState)>(DesignScriptTriggers.OnInputToggled, (data) => LogToggleInput(data.Item1, data.Item2))
+                .Register<ToolbarLayer>(DesignScriptTriggers.OnLayerSwitched, LogSwitchLayer)
                 .Register<(Dictionary<string, FlowState>, Dictionary<string, FlowState>)>(GameEvents.DesignSimRowStarted, (data) => LogRunTest(data.Item1, data.Item2))
-                .Register<(string, int, List<string>)>(GameEvents.DesignSimRowResolved, (data) => LogTestResult(data.Item1, data.Item2, data.Item3))
-                .Register(GameEvents.DesignSimSuiteSucceeded, LogDesignComplete);
+                .Register<(string, int, List<string>)>(DesignScriptTriggers.OnSingleTestComplete, (data) => LogTestResult(data.Item1, data.Item2, data.Item3))
+                .Register(DesignScriptTriggers.OnAllTestsComplete, LogDesignComplete);
 
             // Research
             SpacefabGame.Events
@@ -996,28 +991,8 @@ namespace SpaceFab.Logging
         #region Design
 
         private void LogDesignLevelBegin(GridStackConfig config)
-        /*
-         "design_level_begin": {
-             "description": "When the player begins a new level in teh design minigame.",
-             "event_data": {
-                "initial_board_state" : {
-                   "type" : "DesignGrid",
-                   "description" : "The initial state of the design grid, when the player began the level."
-                },
-                "inputs" : {
-                   "type" : "TBD",
-                   "description" : "The inputs. Not 100% sure what this was. Possibly the coordinates of the input points?"
-                },
-                "outputs" : {
-                   "type" : "TBD",
-                   "description" : "The outputs. Not 100% sure what this was. Possibly the coordinates of the output point?"
-                }
-             }
-          }
-         */
         {
             // need clarification: design level is initialized when a contract is selected, but design_grid should be null when not in design minigame
-            Debug.Log("Dispatch design level begin");
 
             List<(int, int)> inputs = new List<(int, int)>();
             List<(int, int)> outputs = new List<(int, int)>();
@@ -1156,36 +1131,41 @@ namespace SpaceFab.Logging
             }
         }
 
-        private void LogFillGrid(GridCoord coordinate, string tool)
+        private void LogFillGrid(GridCoord coordinate, ToolType tool)
         {
             var toolId = ToolID.METAL; // by default
+            string toolName = "Metal";
 
-            switch(tool)
+            switch (tool)
             {
-                case "Erase":
+                case ToolType.Erase:
+                    toolName = "Erase";
                     break;
-                case "Metal":
+                case ToolType.DrawMetal:
                     toolId = ToolID.METAL;
                     break;
-                case "PNodes":
+                case ToolType.DrawPNodes:
                     toolId = ToolID.PTYPE;
-                    tool = "PTransistor";
+                    toolName = "PTransistor";
                     break;
-                case "NNodes":
+                case ToolType.DrawNNodes:
                     toolId = ToolID.NTYPE;
-                    tool = "NTransistor";
+                    toolName = "NTransistor";
                     break;
-                case "Via":
+                case ToolType.DrawVia:
                     toolId = ToolID.CONTACT;
+                    toolName = "Via";
                     break;
-                case "Gate":
+                case ToolType.DrawGate:
                     toolId = ToolID.GATE;
+                    toolName = "Gate";
                     break;
                 default:
-                    throw new ArgumentException($"Unrecognized tool: {tool}");
+                    Log.Error("[Logging] Unrecognized tool.");
+                    break;
             }
 
-            UpdateDesignGridState(new Vector2Int(coordinate.Row, coordinate.Col), tool);
+            UpdateDesignGridState(new Vector2Int(coordinate.Row, coordinate.Col), toolName);
 
             m_JsonBuilder.Clear();
             m_JsonBuilder.BeginArray();

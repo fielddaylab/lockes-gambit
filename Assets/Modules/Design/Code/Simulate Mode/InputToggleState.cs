@@ -162,7 +162,7 @@ namespace SpaceFab.Design
             state.MatchDirty = true;
 
             InputOutputNodeTypeFlags inputLabel = state.Inputs[entryIndex].Subtype;
-            SpacefabGame.Events.Dispatch(GameEvents.DesignInputToggled, EvtArgs.Create((inputLabel, state.Inputs[entryIndex].State)));
+            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnInputToggled, EvtArgs.Create((inputLabel, state.Inputs[entryIndex].State)));
             
             ScriptUtility.Trigger(DesignScriptTriggers.OnInputToggled);
         }

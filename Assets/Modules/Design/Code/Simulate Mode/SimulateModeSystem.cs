@@ -391,7 +391,7 @@ namespace SpaceFab.Design
                 if (verdict == TestRowVerdict.Correct) { resultStr = "success"; }
                 table.Set("result", resultStr);
 
-                SpacefabGame.Events.Dispatch(GameEvents.DesignSimRowResolved, EvtArgs.Box((resultStr, runState.CurrentRow, failedTests)));
+                SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnSingleTestComplete, EvtArgs.Box((resultStr, runState.CurrentRow, failedTests)));
                 ScriptUtility.Trigger(DesignScriptTriggers.OnSingleTestComplete, table);
             }
 
@@ -409,7 +409,7 @@ namespace SpaceFab.Design
                     SimulateUIUtility.ShowResultsPanel(uiState, true); // called too early relative to sim table
                     
                     DesignLevelUtility.MarkActiveLevelSolved(saveStates.Design, designState);
-                    SpacefabGame.Events.Dispatch(GameEvents.DesignSimSuiteSucceeded);
+                    SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnAllTestsComplete);
                 }
                 SpacefabGame.Events.Dispatch(GameEvents.DesignSimSuiteComplete);
                 SimulateUIUtility.MarkAllRunButtonsDirty(uiState);

@@ -102,21 +102,14 @@ namespace SpaceFab
         public static readonly StringHash32 DesignSimRowStarted = "design-sim:row-started";
         public static readonly StringHash32 DesignSimPaused = "design-sim:paused";
         public static readonly StringHash32 DesignSimResumed = "design-sim:resumed";
-        public static readonly StringHash32 DesignSimRowResolved = "design-sim:row-resolved";
         public static readonly StringHash32 DesignSimSuiteComplete = "design-sim:suite-complete";
-        public static readonly StringHash32 DesignSimSuiteSucceeded = "design-sim:suite-succeeded";
         public static readonly StringHash32 DesignSimCancelled = "design-sim:cancelled";
 
         // Design: Grid
-        public static readonly StringHash32 DeisgnGridSetup = "design-grid:setup";
         public static readonly StringHash32 DesignGridModified = "design-grid:modified";
-        public static readonly StringHash32 DesignGridCleared = "design-grid:cleared";
 
         // Design: Tool
-        public static readonly StringHash32 DesignToolSelected = "design-tool:tool-selected";
         public static readonly StringHash32 DesignClearSelected = "design-tool:clear-selected";
-        public static readonly StringHash32 DesignInputToggled = "design-tool:input-toggled";
-        public static readonly StringHash32 DesignSwitchedLayer = "design-tool:switched-layer";
 
         // Research
         public static readonly StringHash32 ResearchBegin = "research:begin";
