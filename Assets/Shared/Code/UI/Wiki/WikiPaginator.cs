@@ -42,10 +42,20 @@ namespace SpaceFab.UI {
 
         static public void HandlePageClicked(PointerListener.EventData data) {
             int queuedPageId = GuiButton.GetData(data).AsInt();
-            Find.State(out WikiViewState viewState);
+            Find.State(out WikiViewState viewState, out WikiContent content);
             viewState.QueuedTabId = -1;
             viewState.QueuedPageId = queuedPageId;
             Log.Msg("[WikiPaginator] Queued page {0}, frame {1}", queuedPageId, Frame.Index);
+
+            if (queuedPageId != viewState.CurrentPageId && viewState.CurrentPageId >= 0) {
+                WikiTabData tabData = content.Tabs[viewState.CurrentTabId];
+                SpacefabGame.Events.Dispatch(WikiConsts.OnPageSelected, EvtArgs.Box((tabData.name, tabData.Pages[queuedPageId].name)));
+
+                if (tabData.Pages[queuedPageId].IsObservationPage && content.ResearchContext.Present)
+                {
+                    SpacefabGame.Events.Dispatch(WikiConsts.OnObservationsPageSelected, EvtArgs.Create(tabData.Pages[queuedPageId].name));
+                }
+            }
         }
 
         static public void HandlePageScrollClicked(PointerListener.EventData data) {

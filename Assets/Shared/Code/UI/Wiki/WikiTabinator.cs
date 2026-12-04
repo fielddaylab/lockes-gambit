@@ -8,6 +8,7 @@ using FieldDay.UI.Widgets;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Net.NetworkInformation;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -31,9 +32,10 @@ namespace SpaceFab.UI {
 
         static public void HandleTabClicked(PointerListener.EventData data) {
             int queuedTabId = GuiButton.GetData(data).AsInt();
-            Find.State(out WikiViewState viewState);
+            Find.State(out WikiViewState viewState);           
             viewState.QueuedTabId = queuedTabId;
             viewState.QueuedPageId = -1;
+            viewState.QueuedTabFromClick = true;
             Log.Msg("[WikiTabinator] Queued tab {0}, frame {1}", queuedTabId, Frame.Index);
         }
 

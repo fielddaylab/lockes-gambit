@@ -191,6 +191,8 @@ namespace SpaceFab.UI {
                     WikiUtility.Invalidate(state, WikiViewDirtyFlags.PageList);
                 }
             }
+
+            state.QueuedTabFromClick = false;
         }
 
         /// <summary>
@@ -346,6 +348,19 @@ namespace SpaceFab.UI {
 
             if (state.CurrentPageId != correctedPageIndex || seekMode == PageSeekMode.ChangeTab) {
                 state.CurrentPageId = correctedPageIndex;
+
+                if (seekMode == PageSeekMode.ChangeTab && state.QueuedTabFromClick)
+                {
+                    state.QueuedTabFromClick = false;
+                    WikiTabData tab = content.Tabs[tabIndex];
+                    SpacefabGame.Events.Dispatch(WikiConsts.OnTabSelected, EvtArgs.Box((tab.name, tab.Pages[correctedPageIndex].name)));
+                
+                    if (tab.AssetId == "Observations" && content.ResearchContext.Present)
+                    {
+                        SpacefabGame.Events.Dispatch(WikiConsts.OnObservationsTabSelected, EvtArgs.Create(tab.Pages[correctedPageIndex].name));
+                    }
+                }
+
                 return true;
             }
 

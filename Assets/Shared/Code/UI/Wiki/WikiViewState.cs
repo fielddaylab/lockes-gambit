@@ -45,6 +45,7 @@ namespace SpaceFab.UI {
         [NonSerialized] public int QueuedPageScrollDirection = 0;
         [NonSerialized] public int QueuedPageScrollRestore = -1;
         [NonSerialized] public bool QueuedExpanded;
+        [NonSerialized] public bool QueuedTabFromClick;
         [NonSerialized] public WikiViewDirtyFlags DirtyFlags;
 
         [NonSerialized] public StringHash32 QueuedTabByName;
@@ -258,8 +259,14 @@ namespace SpaceFab.UI {
         static public void ToggleOpen(WikiViewState state) {
             if (state.Expanded) {
                 Close(state);
+                SpacefabGame.Events.Dispatch(WikiConsts.OnToggledClosed);
             } else {
                 Open(state);
+                Find.State(out WikiContent content);
+                string initialTab = state.CurrentTabId >= 0 ? content.Tabs[state.CurrentTabId].name : "None";
+                string initialPage = state.CurrentPageId >= 0 ? content.Tabs[state.CurrentTabId].Pages[state.CurrentPageId].name : "None";
+
+                SpacefabGame.Events.Dispatch(WikiConsts.OnToggledOpen, EvtArgs.Box((initialTab, initialPage)));
             }
         }
 

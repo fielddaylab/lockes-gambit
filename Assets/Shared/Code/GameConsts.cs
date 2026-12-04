@@ -49,6 +49,8 @@ namespace SpaceFab
         public static readonly StringHash32 DialogCompleted = "dialog:completed";
         public static readonly StringHash32 DialogLineDisplayed = "dialog:line-displayed";
         public static readonly StringHash32 DialogClickAdvance = "dialog:click-advance";
+        public static readonly StringHash32 MinigameDialogueDisplayed = "dialog:minigame-dialogue-displayed";
+        public static readonly StringHash32 MinigameDialogueHidden = "dialog:minigame-dialogue-hidden";
 
         // Save
         public static readonly StringHash32 ProfileSaveBegin = "save:profile-save-begin";

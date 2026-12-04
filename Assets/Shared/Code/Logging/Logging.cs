@@ -13,6 +13,7 @@ using SpaceFab.Fabrication.Sequence;
 using SpaceFab.Materials;
 using SpaceFab.Overarching;
 using SpaceFab.Research;
+using SpaceFab.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -396,7 +397,7 @@ namespace SpaceFab.Logging
                 .Register<MinigameId>(GameEvents.StartMinigame, HandleMinigameStart)
                 .Register<MinigameId>(GameEvents.OnMinigameExit, LogExitMinigame);
 
-            // Settings
+            // General
             SpacefabGame.Events
                 .Register(GameEvents.SettingsOpenClicked, LogOpenSettings)
                 .Register(GameEvents.SettingsCloseClicked, LogCloseSettings)
@@ -411,7 +412,9 @@ namespace SpaceFab.Logging
                 .Register(GameEvents.DialogStarted, LogDialogStarted) // Dialog
                 .Register(GameEvents.DialogCompleted, LogDialogCompleted)
                 .Register<(string, string, string)>(GameEvents.DialogLineDisplayed, (data) => LogDialogLineDisplayed(data.Item1, data.Item2, data.Item3))
-                .Register<string>(GameEvents.DialogClickAdvance, LogClickAdvanceDialog);
+                .Register<string>(GameEvents.DialogClickAdvance, LogClickAdvanceDialog)
+                .Register(GameEvents.MinigameDialogueDisplayed, LogHelperShown)
+                .Register(GameEvents.MinigameDialogueHidden, LogHideHelper);
 
             // Contrat
             SpacefabGame.Events
@@ -462,6 +465,17 @@ namespace SpaceFab.Logging
                 .Register(GameEvents.FabCompleted, LogFabricationComplete)
                 .Register<(float, float, int)>(GameEvents.FabSucceeded, (data) => LogFabricationSuccess(data.Item1, data.Item2, data.Item3));
 
+
+            // Wiki
+            SpacefabGame.Events
+                .Register<(string, string)>(WikiConsts.OnToggledOpen, (data) => LogShowWiki(data.Item1, data.Item2))
+                .Register(WikiConsts.OnToggledClosed, LogHideWiki)
+                .Register<(string, string)>(WikiConsts.OnTabSelected, (data) => LogWikiSelectTab(data.Item1, data.Item2))
+                .Register<(string, string)>(WikiConsts.OnPageSelected, (data) => LogWikiSelectPage(data.Item1, data.Item2))
+                .Register<string>(WikiConsts.OnObservationsTabSelected, LogWikiSelectObservationTab)
+                .Register<string>(WikiConsts.OnObservationsPageSelected, LogWikiSelectObservationPage)
+                .Register<(bool, MaterialPropertyLabel, MaterialAsset, MaterialAsset)>(WikiConsts.OnObservationChipSelected, (data) => LogClickSelectObservation(data.Item1, data.Item2, data.Item3, data.Item4))
+                .Register<(MaterialPropertyLabel, MaterialAsset, MaterialAsset)>(WikiConsts.OnObservationChipDeselected, (data) => LogClickDeselectObservation(data.Item1, data.Item2, data.Item3));
         }
         #endregion
 
@@ -889,16 +903,67 @@ namespace SpaceFab.Logging
             
         }
 
-        //private Material ConvertMaterialNameToType(MaterialAsset material)
-        //{
-
-        //}
+        private Material MaterialAssetToMaterial(MaterialAsset material)
+        {
+            Material materialType = Material.ALUMINUM;
+            switch (material.name)
+            {
+                case "Aluminum":
+                    break;
+                case "Boron":
+                    materialType = Material.BORON;
+                    break;
+                case "Copper":
+                    materialType = Material.COPPER;
+                    break;
+                case "Diamond":
+                    materialType = Material.DIAMOND;
+                    break;
+                case "GalliumArsenide":
+                    materialType = Material.GALLIUM_ARSENIDE;
+                    break;
+                case "GalliumNitride":
+                    materialType = Material.GALLIUM_NITRIDE;
+                    break;
+                case "Germanium":
+                    materialType = Material.GERMANIUM;
+                    break;
+                case "Gold":
+                    materialType = Material.GOLD;
+                    break;
+                case "Magnesium":
+                    materialType = Material.MAGNESIUM;
+                    break;
+                case "Phosphorus":
+                    materialType = Material.PHOSPHORUS;
+                    break;
+                case "RawDiamond":
+                    materialType = Material.RAW_DIAMOND;
+                    break;
+                case "Silicon":
+                    materialType = Material.SILICON;
+                    break;
+                case "SiliconCarbide":
+                    materialType = Material.SILICON_CARBIDE;
+                    break;
+                case "SiliconDioxide":
+                    materialType = Material.SILICON_DIOXIDE;
+                    break;
+                case "Tungsten":
+                    materialType = Material.TUNGSTEN;
+                    break;
+                default:
+                    Log.Error("[Logging] Unrecognized sample: {0}", material.name);
+                    break;
+            }
+            return materialType;
+        }
 
         private void LogGrabSample(MaterialAsset sample)
         {
             using (var e = m_Log.NewEvent("grab_sample"))
             {
-                e.Param("material_id", sample.name);
+                e.Param("material_id", MaterialAssetToMaterial(sample).ToString());
             }
         }
 
@@ -906,7 +971,7 @@ namespace SpaceFab.Logging
         {
             using (var e = m_Log.NewEvent("drop_sample"))
             {
-                e.Param("material_id", sample.name);
+                e.Param("material_id", MaterialAssetToMaterial(sample).ToString());
             }
         }
 
@@ -930,7 +995,7 @@ namespace SpaceFab.Logging
             using (var e = m_Log.NewEvent("place_sample"))
             {
                 e.Param("slot", chamberSlot.ToString());
-                e.Param("material_id", sample.name.ToString());
+                e.Param("material_id", MaterialAssetToMaterial(sample).ToString());
             }
         }
 
@@ -970,7 +1035,7 @@ namespace SpaceFab.Logging
         {
             using (var e = m_Log.NewEvent("sample_destroyed"))
             {
-                e.Param("material_id", sample.name);
+                e.Param("material_id", MaterialAssetToMaterial(sample).ToString());
                 e.Param("breakdown_type", breakdownType);
                 e.Param("breakdown_value", breakdownValue);
             }
@@ -980,7 +1045,7 @@ namespace SpaceFab.Logging
         {
             using (var e = m_Log.NewEvent("sample_rejected"))
             {
-                e.Param("material_id", sample.name);
+                e.Param("material_id", MaterialAssetToMaterial(sample).ToString());
                 e.Param("slot", slot.ToString());
                 e.Param("rejection_reason", reason.ToString());
             }
@@ -1479,6 +1544,121 @@ namespace SpaceFab.Logging
         }
 
         #endregion // Fabrication
+
+        #region Wiki
+
+        private void LogHelperShown()
+        {
+            m_Log.NewEvent("helper_shown");
+        }
+
+        private void LogHideHelper()
+        {
+            m_Log.NewEvent("hide_helper");
+        }
+
+        private void LogShowWiki(string initialTab, string initialPage)
+        {
+            using (var e = m_Log.NewEvent("show_wiki"))
+            {
+                e.Param("initial_tab", initialTab);
+                e.Param("initial_page", initialPage);
+            }
+        }
+
+        private void LogHideWiki()
+        {
+            m_Log.NewEvent("hide_wiki");
+        }
+
+        private void LogWikiSelectTab(string tabName, string initialPage)
+        {
+            using (var e = m_Log.NewEvent("select_tab"))
+            {
+                e.Param("tab_name", tabName);
+                e.Param("initial_page", initialPage);
+            }
+        }
+
+        private void LogWikiSelectPage(string tabName,string pageName)
+        {
+            using (var e = m_Log.NewEvent("select_page"))
+            {
+                e.Param("tab_name", tabName);
+                e.Param("page_name", pageName);
+            }
+        }
+
+        private void BuildObservationLists(out string properties, out string selected)
+        {
+            Find.State(out PlayerProgressState progress, out HypothesisViewModelState viewModel);
+            m_JsonBuilder.Clear();
+            m_JsonBuilder.BeginArray();
+            for (MaterialPropertyLabel label = 0; label < MaterialPropertyLabel.ConductorNaive; label++)
+            {
+                if (WikiContentUtility.IsMaterialPropertyVisible(label, progress))
+                {
+                    m_JsonBuilder.Item(label.ToString());
+                }
+            }
+            m_JsonBuilder.EndArray();
+            properties = m_JsonBuilder.End().ToString();
+
+            m_JsonBuilder.Clear();
+            m_JsonBuilder.BeginArray();
+            for (int i = 0; i < viewModel.SlotCount; i++)
+            {
+                m_JsonBuilder.Item(viewModel.SlotLabels[i].ToString());
+            }
+            m_JsonBuilder.EndArray();
+            selected = m_JsonBuilder.End().ToString();
+        }
+
+        private void LogWikiSelectObservationTab(string initialPage)
+        {
+            BuildObservationLists(out string properties, out string selected);
+
+            using (var e = m_Log.NewEvent("select_observations_tab"))
+            {
+                e.Param("initial_page", initialPage);
+                e.Param("available_observations", properties);
+                e.Param("selected_observations", selected);
+            }
+        }
+
+        private void LogWikiSelectObservationPage(string initialPage)
+        {
+            BuildObservationLists(out string properties, out string selected);
+            using (var e = m_Log.NewEvent("select_observations_page"))
+            {
+                e.Param("initial_page", initialPage);
+                e.Param("available_observations", properties);
+                e.Param("selected_observations", selected);
+            }
+        }
+
+        private void LogClickSelectObservation(bool isValid, MaterialPropertyLabel observation, MaterialAsset material, MaterialAsset substrate)
+        {
+            using (var e = m_Log.NewEvent("click_select_observation"))
+            {
+                e.Param("valid_selection", isValid);
+                e.Param("observation_id", observation.ToString());
+                e.Param("material_id", MaterialAssetToMaterial(material).ToString());
+                e.Param("substrate_id", substrate != null ? MaterialAssetToMaterial(substrate).ToString() : "null");
+            }
+        }
+
+        private void LogClickDeselectObservation(MaterialPropertyLabel observation, MaterialAsset material, MaterialAsset substrate)
+        {
+            using (var e = m_Log.NewEvent("click_deselect_observation"))
+            {
+                e.Param("observation_id", observation.ToString());
+                e.Param("material_id", MaterialAssetToMaterial(material).ToString());
+                e.Param("substrate_id", substrate != null ? MaterialAssetToMaterial(substrate).ToString() : "null");
+            }
+        }
+
+        #endregion
 
         private void LogLevelMenuDisplayed()
         {

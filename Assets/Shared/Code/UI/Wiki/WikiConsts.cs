@@ -18,5 +18,14 @@ namespace SpaceFab.UI {
         // material page chips.
         public static readonly StringHash32 BasicConductorPageId = "Basic Conductor";
         public static readonly StringHash32 BasicInsulatorPageId = "Basic Insulator";
+
+        public static readonly StringHash32 OnToggledOpen = "OnToggledOpen";
+        public static readonly StringHash32 OnToggledClosed = "OnToggledClosed";
+        public static readonly StringHash32 OnTabSelected = "OnTabSelected";
+        public static readonly StringHash32 OnPageSelected = "OnPageSelected";
+        public static readonly StringHash32 OnObservationsTabSelected = "OnObservationsTabSelected";
+        public static readonly StringHash32 OnObservationsPageSelected = "OnObservationsPageSelected";
+        public static readonly StringHash32 OnObservationChipSelected = "OnObservationChipSelected";
+        public static readonly StringHash32 OnObservationChipDeselected = "OnObservationChipDeselected";
     }
 }

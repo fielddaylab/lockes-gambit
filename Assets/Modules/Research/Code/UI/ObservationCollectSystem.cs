@@ -4,6 +4,7 @@ using FieldDay;
 using FieldDay.Scripting;
 using FieldDay.Systems;
 using SpaceFab.Materials;
+using SpaceFab.UI;
 
 namespace SpaceFab.Research {
     /// <summary>
@@ -70,6 +71,29 @@ namespace SpaceFab.Research {
             // always null. Combiner will pass a meaningful context once it
             // lands.
             if (inputState.ChipPickerSelectedThisFrame) {
+                MaterialPropertyLabel label = inputState.ChipPickerSelectionLabel;
+                MaterialAsset materialId = isDopingChamber ? secondarySlotted : slotted;
+                MaterialAsset substrate = isDopingChamber ? slotted : null;
+
+                if (materialId != null)
+                {
+                    bool isDopant = MaterialObservationChamberLookup.GetChamberType(label) == ObservationType.Dopant;
+                    StringHash32 context = isDopingChamber ? slottedId : StringHash32.Null;
+                    StringHash32[] contextIds;
+                    if (isDopant)
+                    {
+                        contextIds = new StringHash32[materialId.Contexts.Length];
+                        for (int c = 0; c < contextIds.Length; c++) contextIds[c] = materialId.Contexts[c].AssetId;
+                    }
+                    else
+                    {
+                        contextIds = new StringHash32[] { StringHash32.Null };
+                    }
+                    bool valid = MaterialPropertyDefinitionUtility.IsObservationTrueForProperties(materialId.Properties, label, context, contextIds);
+
+                    SpacefabGame.Events.Dispatch(WikiConsts.OnObservationChipSelected, EvtArgs.Box((valid, label, materialId, substrate)));
+                }
+
                 if (isDopingChamber)
                 {
                     if (secondarySlotted == null) {
@@ -114,6 +138,14 @@ namespace SpaceFab.Research {
                     if (!locked) {
                         MaterialPropertyLabel label = viewModelState.SlotLabels[idx];
                         StringHash32 context = viewModelState.SlotContexts[idx];
+
+                        MaterialAsset materialId = isDopingChamber ? secondarySlotted : slotted;
+                        MaterialAsset substrateId = isDopingChamber ? slotted : null;
+                        if (materialId != null)
+                        {
+                            SpacefabGame.Events.Dispatch(WikiConsts.OnObservationChipDeselected, EvtArgs.Box((label, materialId, substrateId)));
+                        }
+
                         if (isDopingChamber)
                         {
                             if (ResearchInventoryUtility.RemoveObservation(researchState, secondarySlottedId, label, context)) {
