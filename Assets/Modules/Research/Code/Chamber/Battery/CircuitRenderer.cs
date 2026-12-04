@@ -1,6 +1,7 @@
 using FieldDay.Components;
 using FieldDay.Rendering;
 using FieldDay.Scripting;
+using FieldDay.Audio;
 using System;
 using UnityEngine;
 
@@ -35,6 +36,10 @@ namespace SpaceFab.Research
 
         public ParticleSystem HighMobilityParticles;
         public ParticleSystem LightEmittingParticles;
+
+        [NonSerialized] public AudioHandle BulbShineSfx;
+        [NonSerialized] public AudioHandle HighMobilitySfx;
+        [NonSerialized] public AudioHandle LightEmittingSfx;
 
         // Magnitude drives flow speed. Set by CircuitUtility.SetFlowStrength.
         [NonSerialized] public float CircuitCurrent;
@@ -95,7 +100,16 @@ namespace SpaceFab.Research
             float magnitude = Mathf.Abs(strength);
             if (circuit.Bulb != null)
             {
-                circuit.Bulb.sprite = magnitude > 0.1f ? circuit.BulbOnSprite : circuit.BulbOffSprite;
+                if (magnitude > 0.1f) {
+                    if (!Sfx.IsActive(circuit.BulbShineSfx)) {
+                        circuit.BulbShineSfx = Sfx.Play("Research.LightBulb.Shine");
+                    }
+                    circuit.Bulb.sprite = circuit.BulbOnSprite;
+                    Sfx.SetVolume(circuit.BulbShineSfx, magnitude);
+                } else {
+                    Sfx.Stop(circuit.BulbShineSfx);
+                    circuit.Bulb.sprite = circuit.BulbOffSprite;
+                }
             }
 
             if (circuit.BulbShines != null)
@@ -128,11 +142,14 @@ namespace SpaceFab.Research
                 if (isHighMobility && strength > 0.01f) {
                     if (!circuit.HighMobilityParticles.isPlaying) {
                         circuit.HighMobilityParticles.Play();
+                        circuit.HighMobilitySfx = Sfx.Play("Research.Sample.HighMobility");
                         ScriptUtility.Trigger(ResearchScriptTriggers.OnHighMobilityPlayed);
                     }
                     circuit.HighMobilityParticles.SetEmissionMultiplier(strength * 32);
+                    Sfx.SetVolume(circuit.HighMobilitySfx, strength);
                 } else {
                     circuit.HighMobilityParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                    Sfx.Stop(circuit.HighMobilitySfx);
                 }
             }
 
@@ -140,11 +157,14 @@ namespace SpaceFab.Research
                 if (isLightEmitting && strength > 0.01f) {
                     if (!circuit.LightEmittingParticles.isPlaying) {
                         circuit.LightEmittingParticles.Play();
+                        circuit.LightEmittingSfx = Sfx.Play("Research.Sample.LightEmitting");
                         ScriptUtility.Trigger(ResearchScriptTriggers.OnLightEmissionPlayed);
                     }
                     circuit.LightEmittingParticles.SetEmissionMultiplier(strength * 10);
+                    Sfx.SetVolume(circuit.LightEmittingSfx, strength);
                 } else {
                     circuit.LightEmittingParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+                    Sfx.Stop(circuit.LightEmittingSfx);
                 }
                 
             }

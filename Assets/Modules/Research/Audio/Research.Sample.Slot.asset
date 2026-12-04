@@ -13,17 +13,17 @@ MonoBehaviour:
   m_Name: Research.Sample.Slot
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: afe963d5631fb9748a25defeb7ec016a, type: 3}
+  - {fileID: 8300000, guid: a0ca63958e83a450a9033a639c329d1d, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 1
+  VolumeMultiplier: 1.25
   Volume:
     Base: 1
     ModifierMin: 0
     ModifierMax: 0
   Pitch:
-    Base: 0.7
+    Base: 1
     ModifierMin: 0
     ModifierMax: 0
   Pan:

@@ -1,6 +1,7 @@
 using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scripting;
+using FieldDay.Audio;
 using System;
 using TMPro;
 using UnityEngine;
@@ -84,6 +85,8 @@ namespace SpaceFab.Research
             if (control.HeatIndex >= config.HeatLevels.Length) return;
             control.HeatIndex++;
             ApplyChange(control, config);
+            AudioHandle sfx = Sfx.Play("Research.UI.Heat");
+            Sfx.SetVolume(sfx, 0.25f + (float)control.HeatIndex / config.HeatLevels.Length);
 
             using (var table = TempVarTable.Alloc()) {
                 table.Set("heat", control.HeatIndex);
@@ -100,6 +103,8 @@ namespace SpaceFab.Research
             if (control.HeatIndex <= minIndex) return;
             control.HeatIndex--;
             ApplyChange(control, config);
+            AudioHandle sfx = Sfx.Play("Research.UI.Heat");
+            Sfx.SetVolume(sfx, 0.25f + (float)control.HeatIndex / config.HeatLevels.Length);
 
             ScriptUtility.Trigger(ResearchScriptTriggers.OnHeatDecreased);
         }

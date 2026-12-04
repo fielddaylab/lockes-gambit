@@ -79,6 +79,13 @@ namespace SpaceFab.Research {
                 }
             }
 
+            // Sound effects before delay
+            if (style == ExplosionStyle.TemperatureBreakdownHot) {
+                Sfx.Play("Research.Sample.TemperatureBreakdown");
+            } else if (style == ExplosionStyle.VoltageBreakdown) {
+                Sfx.Play("Research.Sample.VoltageBreakdown");
+            }
+
             if (delay > 0f) {
                 yield return delay;
             }
@@ -110,6 +117,7 @@ namespace SpaceFab.Research {
             }
 
             if (style == ExplosionStyle.InvalidSubstrate || style == ExplosionStyle.TooBig) {
+                Sfx.Play("Research.Sample.Rejection");
                 Vector2 originalPosition = rigT.position;
                 KinematicAnimation animation = new() {
                     Velocity = new Vector3Range(new Vector3(-8f, 8f, 0f)),
@@ -124,7 +132,7 @@ namespace SpaceFab.Research {
                 if (vfxPool != null && vfxPool.ExplosionEffectPool != null && slot.Rig != null) {
                     ResearchVfxUtility.PlayFromPool(vfxPool.ExplosionEffectPool, slot.Rig.transform);
                 }
-                Sfx.Play("Research.Gem.Explode");
+                Sfx.Play("Research.Sample.Explode");
 
                 yield return 0.05f;
             }

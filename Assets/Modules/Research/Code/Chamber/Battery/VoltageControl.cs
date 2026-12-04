@@ -1,6 +1,7 @@
 using FieldDay;
 using FieldDay.Components;
 using FieldDay.Scripting;
+using FieldDay.Audio;
 using System;
 using UnityEngine;
 
@@ -95,6 +96,9 @@ namespace SpaceFab.Research
             if (control.VoltageIndex >= maxIndex) return;
             control.VoltageIndex++;
             ApplyChange(control, config);
+            AudioHandle sfx = Sfx.Play("Research.UI.Voltage");
+            Sfx.SetPitch(sfx, 0.5f + (float)control.VoltageIndex / config.Voltages.Length);
+
 
             using (var table = TempVarTable.Alloc()) {
                 table.Set("voltage", control.VoltageIndex);
@@ -110,6 +114,8 @@ namespace SpaceFab.Research
             if (control.VoltageIndex <= 0) return;
             control.VoltageIndex--;
             ApplyChange(control, config);
+            AudioHandle sfx = Sfx.Play("Research.UI.Voltage");
+            Sfx.SetPitch(sfx, 0.5f + (float)control.VoltageIndex / config.Voltages.Length);
 
             ScriptUtility.Trigger(ResearchScriptTriggers.OnVoltageDecreased);
         }

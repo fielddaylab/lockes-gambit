@@ -147,10 +147,10 @@ namespace SpaceFab.Research
                 }
 
                 if (validElectronDiff) {
-                    float dopedCurrent = MaterialPhysicsUtility.GetCurrent(profile, dopingChamber.Voltage, 1f);
-                    CircuitUtility.SetLightStrength(dopingChamber.Circuit, dopedCurrent);
-                    CircuitUtility.SetFlowStrength(dopingChamber.Circuit, dopedCurrent, profile.IsHighMobility, profile.IsLightEmitting);
+                    current = MaterialPhysicsUtility.GetCurrent(profile, dopingChamber.Voltage, 1f);
                 }
+                CircuitUtility.SetLightStrength(dopingChamber.Circuit, current);
+                CircuitUtility.SetFlowStrength(dopingChamber.Circuit, current, profile.IsHighMobility, profile.IsLightEmitting);
             } else {
                 ResearchExplosionUtility.ExplodeSlot(
                     explosionState, vfxPool, interfacerState, slot, ChamberSlotKind.Secondary,

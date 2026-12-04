@@ -3,6 +3,7 @@ using BeauUtil;
 using FieldDay;
 using FieldDay.Scripting;
 using FieldDay.Systems;
+using FieldDay.Audio;
 using SpaceFab;
 using SpaceFab.Design;
 using SpaceFab.Materials;
@@ -94,6 +95,7 @@ namespace SpaceFab.Research {
 
             yield return 0.25f;
 
+            AudioHandle loadingSfx = Sfx.Play("Research.Verification.Start");
             yield return panel.FilledBar.FillTo(1f, 2f).Ease(Curve.QuadInOut);
 
             yield return 0.5f;
@@ -128,8 +130,10 @@ namespace SpaceFab.Research {
                 }
             }
 
+            Sfx.Stop(loadingSfx);
             yield return 0.25f;
 
+            Sfx.Play(success ? "Research.Verification.Success" : "Research.Verification.Failure");
             panel.Lines.color = success ? config.SuccessColor : config.FailureColor;
             panel.ResultIcon.gameObject.SetActive(true);
             panel.ResultIcon.sprite = success ? config.SuccessIcon : config.FailureIcon;
