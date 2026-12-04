@@ -119,7 +119,7 @@ namespace SpaceFab.Fabrication.Sequence
             SequenceStepID stationID = sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId;
             float accuracy = waferState.StepPrecisions[sequenceState.CurrentStepIndex];
             // TODO: Dispatch isAutomated
-            SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnMicrogameCompleted, EvtArgs.Box((stationID, accuracy)));
+            SpacefabGame.Events.Dispatch(FabricationConsts.OnMicrogameCompleted, EvtArgs.Box((stationID, accuracy)));
 
             // 4. Verify the wafer ended in the step's expected postcondition snapshot. While the
             //    wafer model is scaffold-only, MatchesSnapshot returns true by default so the

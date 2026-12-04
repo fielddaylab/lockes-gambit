@@ -7,14 +7,14 @@ namespace SpaceFab.Research
 {
     public static class ResearchConsts
     {
-
+        public static readonly StringHash32 OnSampleDropped = "OnSampleDropped";
+        public static readonly StringHash32 OnMaterialRejected = "OnMaterialRejected";
     }
 
     public static class ResearchScriptTriggers
     {
         public static readonly StringHash32 OnSetupComplete = "OnSetupComplete";
         public static readonly StringHash32 OnSampleLifted = "OnSampleLifted";
-        public static readonly StringHash32 OnSampleDropped = "OnSampleDropped";
         public static readonly StringHash32 OnSlotFilled = "OnSlotFilled";
 
         public static readonly StringHash32 OnVoltageIncreased = "OnVoltageIncreased";
@@ -34,7 +34,6 @@ namespace SpaceFab.Research
         public static readonly StringHash32 OnVerifyButtonShown = "OnVerifyButtonShown";
         public static readonly StringHash32 OnHypothesisSubmitted = "OnHypothesisSubmitted";
         public static readonly StringHash32 OnMaterialExploded = "OnMaterialExploded";
-        public static readonly StringHash32 OnMaterialRejected = "OnMaterialRejected";
         public static readonly StringHash32 OnLightEmissionPlayed = "OnLightEmissionPlayed";
         public static readonly StringHash32 OnHighMobilityPlayed = "OnHighMobilityPlayed";
     }

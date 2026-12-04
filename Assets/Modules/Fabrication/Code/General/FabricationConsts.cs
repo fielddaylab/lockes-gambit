@@ -26,6 +26,17 @@ namespace SpaceFab.Fabrication
         // consumed by RestoreLeadIn. Tunable later if the visual treatment demands a different feel.
         public static readonly float CHECKPOINT_LEAD_IN_SECONDS = 1.0f;
 
+        public static readonly StringHash32 OnWaferGenerated = "OnFabWaferGenerated";
+        public static readonly StringHash32 OnTimerStart = "OnFabTimerStart";
+        public static readonly StringHash32 OnTimerStop = "OnFabTimerStop";
+
+        public static readonly StringHash32 OnLayerCompleted = "OnFabLayerCompleted";
+        public static readonly StringHash32 OnInstructionUpdated = "OnFabInstructionUpdated";
+
+        public static readonly StringHash32 OnStationActivated = "OnFabStationStarted";
+        public static readonly StringHash32 OnStationInvalidActivated = "OnFabStationInvalidActivated";
+        public static readonly StringHash32 OnMicrogameCompleted = "OnFabMicrogameCompleted";
+
         #region Input Mappings
 
         // World Interact
@@ -60,23 +71,11 @@ namespace SpaceFab.Fabrication
         // Fired when a microgame signals completion, before any exit animation. A Leaf trigger node
         // responds and calls RequireMicrogamePrecision(threshold) to gate the exit on precision.
         // Table vars: "microgame" (station id string), "precision" (the result precision in [0,1]).
-        public static readonly StringHash32 OnMicrogameCompleted = "OnFabMicrogameCompleted";
         public static readonly StringHash32 OnMicrogameExited = "OnFabMicrogameExited";
         public static readonly StringHash32 OnArriveAtStation = "OnFabArriveAtStation";
         public static readonly StringHash32 OnPreAttempt = "OnFabPreAttempt";
         public static readonly StringHash32 OnAttempt = "OnFabAttempt";
-
-        public static readonly StringHash32 OnTimerStart = "OnFabTimerStart";
-        public static readonly StringHash32 OnTimerStop = "OnFabTimerStop";
-        public static readonly StringHash32 OnWaferGenerated = "OnFabWaferGenerated";
-
-        public static readonly StringHash32 OnInstructionUpdated = "OnFabInstructionUpdated";
-        public static readonly StringHash32 OnStationActivated = "OnFabStationStarted";
-        public static readonly StringHash32 OnStationInvalidActivated = "OnFabStationInvalidActivated";
-
-        public static readonly StringHash32 OnLayerCompleted = "OnFabLayerCompleted";
         public static readonly StringHash32 OnMicrogameEntered = "OnMicrogameEntered";
-
         public static readonly StringHash32 OnStunned = "OnFabStunned";
     }
 }

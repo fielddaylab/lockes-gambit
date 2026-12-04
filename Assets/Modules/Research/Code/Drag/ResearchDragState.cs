@@ -170,7 +170,7 @@ namespace SpaceFab.Research {
             //     ResearchMaterialInstanceUtility.Release(pool, dragged);
             //     EndDrag(dragState);
             // }
-            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSampleDropped, EvtArgs.Ref(draggedMaterial));
+            SpacefabGame.Events.Dispatch(ResearchConsts.OnSampleDropped, EvtArgs.Ref(draggedMaterial));
             
             // 3. If was a swap, put back into pool instead of on cursor
             ResearchMaterialInstanceUtility.Release(pool, dragged);
@@ -207,7 +207,7 @@ namespace SpaceFab.Research {
                 ResearchSlotUtility.FillInSlot(interfacerState, dragState.LiftedFromSlot, dragState.LiftedFromKind, dragged.Material);
             }
 
-            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSampleDropped, EvtArgs.Ref(dragged.Material));
+            SpacefabGame.Events.Dispatch(ResearchConsts.OnSampleDropped, EvtArgs.Ref(dragged.Material));
 
             ResearchMaterialInstanceUtility.Release(pool, dragged);
             EndDrag(dragState);

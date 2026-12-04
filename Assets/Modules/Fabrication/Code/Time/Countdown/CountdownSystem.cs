@@ -24,7 +24,7 @@ namespace SpaceFab.Fabrication {
             {
                 // begin countdown
                 CountdownUtility.BeginCountdown(countdownState);
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnWaferGenerated);
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnWaferGenerated);
             }
 
             if (countdownState.IsCountingDown)

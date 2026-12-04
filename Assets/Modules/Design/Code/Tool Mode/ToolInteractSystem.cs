@@ -214,7 +214,7 @@ namespace SpaceFab.Design {
                     break;
             }
 
-            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+            SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
             GridLayerUtility.SetCellAndUpdateVisuals(visualState, layer, gridPos, cell);
         }
 
@@ -228,29 +228,29 @@ namespace SpaceFab.Design {
             switch (toolModeState.ActiveTool) {
                 case ToolType.Erase:
                     EraseUtility.EraseCellBothLayers(toolModeState, gridStackState, gridPos);
-                    SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                    SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     break;
                 case ToolType.DrawNNodes:
                     if (DrawUtility.CanDrawNode(gridStackState, toolModeState.ActiveLayer, cell, gridPos))
                     {
                         cell.CellType = CellType.NTransistor;
-                        SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                        SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     }
                     break;
                 case ToolType.DrawPNodes:
                     if (DrawUtility.CanDrawNode(gridStackState, toolModeState.ActiveLayer, cell, gridPos))
                     {
                         cell.CellType = CellType.PTransistor;
-                        SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                        SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     }
                     break;
                 case ToolType.DrawVia:
                     DrawUtility.DrawVia(toolModeState, gridStackState, ref cell, gridPos);
-                    SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                    SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     break;
                 case ToolType.DrawGate:
                     DrawUtility.DrawGate(toolModeState, gridStackState, ref cell, gridPos);
-                    SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                    SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     break;
                 default:
                     break;
@@ -289,7 +289,7 @@ namespace SpaceFab.Design {
                     break;
             }
 
-            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+            SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
             GridLayerUtility.SetCellAndUpdateVisuals(visualState, layer, gridPos, cell);
         }
 
@@ -334,7 +334,7 @@ namespace SpaceFab.Design {
                     break;
             }
 
-            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+            SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
             GridLayerUtility.SetCellAndUpdateVisuals(visualState, layer, gridPos, cell);
         }
 
@@ -357,7 +357,7 @@ namespace SpaceFab.Design {
                 default:
                     break;
             }
-            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+            SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
         }
 
         // Drag onto an empty Transistor-layer cell: erase or draw N/P transistor.
@@ -378,7 +378,7 @@ namespace SpaceFab.Design {
                 default:
                     break;
             }
-            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+            SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
         }
 
         // Drag onto an occupied Metal-layer cell: erase or extend metal.
@@ -396,7 +396,7 @@ namespace SpaceFab.Design {
                 default:
                     break;
             }
-            SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+            SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
         }
 
         // Drag onto an occupied Transistor-layer cell: refuse to drag over inputs/outputs; otherwise draw-over with the selected transistor type (preserving existing type when it matches the opposing tool).
@@ -409,20 +409,20 @@ namespace SpaceFab.Design {
             switch (toolModeState.ActiveTool) {
                 case ToolType.Erase:
                     EraseUtility.EraseCellBothLayers(toolModeState, gridStackState, gridPos);
-                    SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                    SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     break;
                 case ToolType.DrawNNodes:
                     if (DrawUtility.CanDrawNode(gridStackState, toolModeState.ActiveLayer, cell, gridPos))
                     {
                         DrawUtility.DragDrawNodeOfType(toolModeState, gridStackState, visualState, cell.CellType, gridPos);
-                        SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                        SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     }
                     break;
                 case ToolType.DrawPNodes:
                     // do not allow dragging onto inputs/outputs
                     if (DrawUtility.CanDrawNode(gridStackState, toolModeState.ActiveLayer, cell, gridPos)) {
                         DrawUtility.DragDrawNodeOfType(toolModeState, gridStackState, visualState, cell.CellType, gridPos);
-                        SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
+                        SpacefabGame.Events.Dispatch(DesignConsts.OnGridModified, EvtArgs.Create((gridCoord, toolModeState.ActiveTool)));
                     }
                     break;
                 default:

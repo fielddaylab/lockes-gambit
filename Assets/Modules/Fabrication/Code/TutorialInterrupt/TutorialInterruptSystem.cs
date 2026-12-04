@@ -51,7 +51,7 @@ namespace SpaceFab.Fabrication
             {
                 ShowPopup(stationState, canvasState);
                 timeState.IsPaused = true;
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
             }
 
             // On restart: resume the timer, reset the microgame to a fresh play state, and hide the popup.
@@ -62,7 +62,7 @@ namespace SpaceFab.Fabrication
             {
                 interruptState.RestartButtonPressedThisFrame = false;
                 timeState.IsPaused = false;
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStart, TimeStateUtility.GetElapsed(timeState));
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnTimerStart, TimeStateUtility.GetElapsed(timeState));
                 StationControlUtility.RestartMicrogame(stationState);
                 HidePopup(canvasState);
             }

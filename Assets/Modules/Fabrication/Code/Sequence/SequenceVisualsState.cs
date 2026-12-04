@@ -125,7 +125,7 @@ namespace SpaceFab.Fabrication.Sequence
             if (currentIndex >= 0 && currentIndex < steps.Length) {
                 StepRuntimeData runtime = GetRuntime(sequenceState, currentIndex);
                 PopulateCard(visualsState, visualsState.FrontCard, steps[currentIndex], runtime, lookup, waferLookup);
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnInstructionUpdated, EvtArgs.Create((steps[currentIndex].StepId, runtime.IsGlitched)));
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnInstructionUpdated, EvtArgs.Create((steps[currentIndex].StepId, runtime.IsGlitched)));
                 SetCardVisible(visualsState.FrontCard, true);
                 visualsState.GlitchedText.enabled = runtime.IsGlitched;
                 visualsState.FrontCard.StationLabelText.enabled = !runtime.IsGlitched;
@@ -221,7 +221,7 @@ namespace SpaceFab.Fabrication.Sequence
             }
 
             StepRuntimeData runtime = GetRuntime(sequenceState, sequenceState.CurrentStepIndex);
-            SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnInstructionUpdated, EvtArgs.Create((steps[justCompletedIndex + 1].StepId, runtime.IsGlitched)));
+            SpacefabGame.Events.Dispatch(FabricationConsts.OnInstructionUpdated, EvtArgs.Create((steps[justCompletedIndex + 1].StepId, runtime.IsGlitched)));
             SetCardVisible(newBack, false);
         }
 

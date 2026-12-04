@@ -72,7 +72,7 @@ namespace SpaceFab.Design {
                 || (toolbarState.FocusedRow == ToolbarLayer.Metal && RowForTool(toolModeState.ActiveTool, toolbarState.FocusedRow) != ToolbarLayer.Metal))
             {
                 // Also log switch_layer when the first selected tool is metal
-                SpacefabGame.Events.Dispatch(DesignScriptTriggers.OnLayerSwitched, EvtArgs.Create(row));
+                SpacefabGame.Events.Dispatch(DesignConsts.OnLayerSwitched, EvtArgs.Create(row));
             }
             
             toolModeState.ActiveTool = ToolTypeForKind(kind);

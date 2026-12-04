@@ -427,12 +427,12 @@ namespace SpaceFab.Logging
 
             // Design
             SpacefabGame.Events
-                .Register<GridStackConfig>(DesignScriptTriggers.OnLevelBegin, LogDesignLevelBegin)
+                .Register<GridStackConfig>(DesignConsts.OnLevelBegin, LogDesignLevelBegin)
                 .Register<ToolType>(DesignScriptTriggers.OnToolSelected, LogSelectTool)
-                .Register<(GridCoord, ToolType)>(DesignScriptTriggers.OnGridModified, (data) => LogFillGrid(data.Item1, data.Item2))
-                .Register<(Vector2Int, string)>(DesignScriptTriggers.OnGridCleared, (data) => UpdateDesignGridState(data.Item1, data.Item2))
+                .Register<(GridCoord, ToolType)>(DesignConsts.OnGridModified, (data) => LogFillGrid(data.Item1, data.Item2))
+                .Register<(Vector2Int, string)>(DesignConsts.OnGridCleared, (data) => UpdateDesignGridState(data.Item1, data.Item2))
                 .Register<(InputOutputNodeTypeFlags, FlowState)>(DesignScriptTriggers.OnInputToggled, (data) => LogToggleInput(data.Item1, data.Item2))
-                .Register<ToolbarLayer>(DesignScriptTriggers.OnLayerSwitched, LogSwitchLayer)
+                .Register<ToolbarLayer>(DesignConsts.OnLayerSwitched, LogSwitchLayer)
                 .Register<(Dictionary<string, FlowState>, Dictionary<string, FlowState>)>(GameEvents.DesignSimRowStarted, (data) => LogRunTest(data.Item1, data.Item2))
                 .Register<(string, int, List<string>)>(DesignScriptTriggers.OnSingleTestComplete, (data) => LogTestResult(data.Item1, data.Item2, data.Item3))
                 .Register(DesignScriptTriggers.OnAllTestsComplete, LogDesignComplete);
@@ -442,26 +442,26 @@ namespace SpaceFab.Logging
                 .Register(ResearchScriptTriggers.OnSetupComplete, LogResearchBegin)
                 .Register<ActiveChamberKind>(ResearchScriptTriggers.OnChamberSwitched, LogSelectChamber)
                 .Register<MaterialAsset>(ResearchScriptTriggers.OnSampleLifted, LogGrabSample)
-                .Register<MaterialAsset>(ResearchScriptTriggers.OnSampleDropped, LogDropSample)
+                .Register<MaterialAsset>(ResearchConsts.OnSampleDropped, LogDropSample)
                 .Register<(ActiveChamberKind, ChamberSlotKind, MaterialAsset)>(ResearchScriptTriggers.OnSlotFilled, (data) => LogPlaceSample(data.Item1, data.Item2, data.Item3))
                 .Register<int>(ResearchScriptTriggers.OnVoltageIncreased, LogIncreaseVoltage)
                 .Register<int>(ResearchScriptTriggers.OnVoltageDecreased, LogDecreaseVoltage)
                 .Register<int>(ResearchScriptTriggers.OnHeatIncreased, LogIncreaseHeat)
                 .Register<int>(ResearchScriptTriggers.OnHeatDecreased, LogDecreaseHeat)
                 .Register<(MaterialAsset, string, int)>(ResearchScriptTriggers.OnMaterialExploded, (data) => LogSampleDestroyed(data.Item1, data.Item2, data.Item3))
-                .Register<(MaterialAsset, ChamberSlot, DopantRejection)>(ResearchScriptTriggers.OnMaterialRejected, (data) => LogSampleRejected(data.Item1, data.Item2, data.Item3));
+                .Register<(MaterialAsset, ChamberSlot, DopantRejection)>(ResearchConsts.OnMaterialRejected, (data) => LogSampleRejected(data.Item1, data.Item2, data.Item3));
 
             // Fabrication
             SpacefabGame.Events
                 .Register<FabricationSequence>(FabricationScriptTriggers.OnAttempt, LogFabricationBegin)
-                .Register(FabricationScriptTriggers.OnWaferGenerated, LogGenerateWafer)
-                .Register(FabricationScriptTriggers.OnTimerStart, LogTimerStart)
-                .Register<float>(FabricationScriptTriggers.OnTimerStop, LogTimerStop)
-                .Register<SequenceChunk>(FabricationScriptTriggers.OnLayerCompleted, LogLayerCompleted)
-                .Register<(SequenceStepID, bool)>(FabricationScriptTriggers.OnInstructionUpdated, (data) => LogInstructionUpdated(data.Item1, data.Item2))
-                .Register< SequenceStepID>(FabricationScriptTriggers.OnStationActivated, LogActivateStation)
-                .Register<(SerializedHash32, SequenceStepID)>(FabricationScriptTriggers.OnStationInvalidActivated, (data) => LogInvalidActivation(data.Item1, data.Item2))
-                .Register<(SequenceStepID, float)>(FabricationScriptTriggers.OnMicrogameCompleted, (data) => LogStationComplete(data.Item1, data.Item2))
+                .Register(FabricationConsts.OnWaferGenerated, LogGenerateWafer)
+                .Register(FabricationConsts.OnTimerStart, LogTimerStart)
+                .Register<float>(FabricationConsts.OnTimerStop, LogTimerStop)
+                .Register<SequenceChunk>(FabricationConsts.OnLayerCompleted, LogLayerCompleted)
+                .Register<(SequenceStepID, bool)>(FabricationConsts.OnInstructionUpdated, (data) => LogInstructionUpdated(data.Item1, data.Item2))
+                .Register< SequenceStepID>(FabricationConsts.OnStationActivated, LogActivateStation)
+                .Register<(SerializedHash32, SequenceStepID)>(FabricationConsts.OnStationInvalidActivated, (data) => LogInvalidActivation(data.Item1, data.Item2))
+                .Register<(SequenceStepID, float)>(FabricationConsts.OnMicrogameCompleted, (data) => LogStationComplete(data.Item1, data.Item2))
                 .Register(GameEvents.FabCompleted, LogFabricationComplete)
                 .Register<(float, float, int)>(GameEvents.FabSucceeded, (data) => LogFabricationSuccess(data.Item1, data.Item2, data.Item3));
 

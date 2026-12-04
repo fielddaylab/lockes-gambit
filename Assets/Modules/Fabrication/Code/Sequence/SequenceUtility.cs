@@ -97,12 +97,12 @@ namespace SpaceFab.Fabrication.Sequence
             if (sequenceState.CurrentStepIndex >= sequenceState.Level.Sequence.Steps.Length) {
                 sequenceState.Status = SequenceStatus.Completed;
                 Game.Events.Dispatch(GameEvents.FabSequenceCompleted);
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnLayerCompleted, EvtArgs.Create(step.Chunk));
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnLayerCompleted, EvtArgs.Create(step.Chunk));
             }
 
             else if (step.Chunk != sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].Chunk)
             {
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnLayerCompleted, EvtArgs.Create(step.Chunk));
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnLayerCompleted, EvtArgs.Create(step.Chunk));
             }
 
             recapState.RecapJustCompletedIndex = justCompleted;

@@ -169,7 +169,7 @@ namespace SpaceFab.Fabrication.StationControl {
             // Bad-target branch: no interfacer, no microgame component, or the microgame refuses activation right now.
             if (interfacer == null || interfacer.Microgame == null || !interfacer.Microgame.CanActivateNow()) {
                 if (interfacer != null)
-                    SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnStationInvalidActivated, EvtArgs.Box((interfacer.Id, sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId)));
+                    SpacefabGame.Events.Dispatch(FabricationConsts.OnStationInvalidActivated, EvtArgs.Box((interfacer.Id, sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId)));
 
                 TriggerStun(stationState, robotState, visualsState, StationControlPhase.AtStation);
                 return;
@@ -180,7 +180,7 @@ namespace SpaceFab.Fabrication.StationControl {
             stationState.PhaseTimer = 0f;
             stationState.Phase = StationControlPhase.EnteringMicrogame;
             Log.Msg("[StationControlUtility] RequestActivate accepted; AtStation -> EnteringMicrogame");
-            SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnStationActivated, EvtArgs.Create(sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId));
+            SpacefabGame.Events.Dispatch(FabricationConsts.OnStationActivated, EvtArgs.Create(sequenceState.Level.Sequence.Steps[sequenceState.CurrentStepIndex].StepId));
         }
 
         // Called by WorldInteractSystem when the player presses Cancel. Sets the one-frame flag;

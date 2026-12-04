@@ -95,7 +95,7 @@ namespace SpaceFab.Fabrication {
             {
                 // start timer
                 Log.Msg("[ModeTransitionSystem] countdown completed. Moving to Attempt Mode");
-                SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStart);
+                SpacefabGame.Events.Dispatch(FabricationConsts.OnTimerStart);
 
                 // update robot visual
                 RobotVisualsUtility.UpdateLayer(Find.State<RobotVisualsState>());
@@ -129,7 +129,7 @@ namespace SpaceFab.Fabrication {
                 OnboardingStateUtility.SetEnabledGroup(Find.State<OnboardingLayoutState>().ControlsGroup, false);
 
                 SpacefabGame.Events.Dispatch(GameEvents.FabCompleted);
-                if (!timeState.IsPaused) SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
+                if (!timeState.IsPaused) SpacefabGame.Events.Dispatch(FabricationConsts.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
                 GameLoop.SuspendUpdates(UpdateMasks.AttemptMask);
                 GameLoop.ResumeUpdates(UpdateMasks.PostAttemptMask);
             }
@@ -138,7 +138,7 @@ namespace SpaceFab.Fabrication {
             if (interruptState.ResetRequestedThisFrame)
             {
                 Log.Msg("[ModeTransitionSystem] Attempt reset. Moving to AttemptLeadIn Mode");
-                if (!timeState.IsPaused) SpacefabGame.Events.Dispatch(FabricationScriptTriggers.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
+                if (!timeState.IsPaused) SpacefabGame.Events.Dispatch(FabricationConsts.OnTimerStop, TimeStateUtility.GetElapsed(timeState));
                 ResetUtility.ResetAttempt();
                 TransitionToAttemptLeadIn(modeState, sequenceState, visualsState, fabState);
             }

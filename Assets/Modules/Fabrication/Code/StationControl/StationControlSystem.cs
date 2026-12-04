@@ -161,7 +161,7 @@ namespace SpaceFab.Fabrication.StationControl {
                     }
                     table.Set("precision", stationState.LastMicrogamePrecision);
                     table.Set("rawPrecision", stationState.LastRawMicrogamePrecision);
-                    stationState.CompletionScriptHandle = ScriptUtility.Trigger(FabricationScriptTriggers.OnMicrogameCompleted, table);
+                    stationState.CompletionScriptHandle = ScriptUtility.Trigger(FabricationConsts.OnMicrogameCompleted, table);
                 }
                 Log.Msg("[StationControlSystem] microgame completed (precision {0}); resolving precision gate", stationState.LastMicrogamePrecision);
                 ResolveCompletion(stationState);
