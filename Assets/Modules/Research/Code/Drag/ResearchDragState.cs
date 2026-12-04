@@ -140,7 +140,7 @@ namespace SpaceFab.Research {
                 return false;
             }
 
-            SpacefabGame.Events.Dispatch(GameEvents.ResearchPlaceSample, EvtArgs.Box((interfacerState.ActiveChamber, kind, draggedMaterial)));
+            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSlotFilled, EvtArgs.Box((interfacerState.ActiveChamber, kind, draggedMaterial)));
 
             // Retaining logic in case change for future, but currently want items to 
             // return back to the pool when swapped ou
@@ -170,7 +170,7 @@ namespace SpaceFab.Research {
             //     ResearchMaterialInstanceUtility.Release(pool, dragged);
             //     EndDrag(dragState);
             // }
-            SpacefabGame.Events.Dispatch(GameEvents.ResearchDropSample, EvtArgs.Ref(draggedMaterial));
+            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSampleDropped, EvtArgs.Ref(draggedMaterial));
             
             // 3. If was a swap, put back into pool instead of on cursor
             ResearchMaterialInstanceUtility.Release(pool, dragged);
@@ -207,7 +207,7 @@ namespace SpaceFab.Research {
                 ResearchSlotUtility.FillInSlot(interfacerState, dragState.LiftedFromSlot, dragState.LiftedFromKind, dragged.Material);
             }
 
-            SpacefabGame.Events.Dispatch(GameEvents.ResearchDropSample, EvtArgs.Ref(dragged.Material));
+            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSampleDropped, EvtArgs.Ref(dragged.Material));
 
             ResearchMaterialInstanceUtility.Release(pool, dragged);
             EndDrag(dragState);
@@ -223,7 +223,7 @@ namespace SpaceFab.Research {
             dragState.LiftedFromSlot = sourceSlot;
             dragState.LiftedFromKind = sourceKind;
 
-            SpacefabGame.Events.Dispatch(GameEvents.ResearchGrabSample, EvtArgs.Ref(instance.Material));
+            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSampleLifted, EvtArgs.Ref(instance.Material));
 
             if (instance != null && dragState.DragRoot != null) {
                 instance.transform.SetParent(dragState.DragRoot, false);

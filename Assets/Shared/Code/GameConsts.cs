@@ -107,16 +107,7 @@ namespace SpaceFab
 
         // Design: Grid
         public static readonly StringHash32 DesignGridModified = "design-grid:modified";
-
-        // Design: Tool
         public static readonly StringHash32 DesignClearSelected = "design-tool:clear-selected";
-
-        // Research
-        public static readonly StringHash32 ResearchBegin = "research:begin";
-        public static readonly StringHash32 ResearchChamberSelected = "research:chamber-selected";
-        public static readonly StringHash32 ResearchGrabSample = "research:grab-sample";
-        public static readonly StringHash32 ResearchDropSample = "research:drop-sample";
-        public static readonly StringHash32 ResearchPlaceSample = "research:place-sample";
 
         // Wiki
         public static readonly StringHash32 WikiPageUnlocked = "wiki:page-unlocked";

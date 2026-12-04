@@ -133,7 +133,7 @@ namespace SpaceFab.Research {
                 ScriptUtility.Trigger(ResearchScriptTriggers.OnSetupComplete, table);
             }
 
-            SpacefabGame.Events.Dispatch(GameEvents.ResearchBegin);
+            SpacefabGame.Events.Dispatch(ResearchScriptTriggers.OnSetupComplete);
         }
 
         // Linear membership check against ChapterDef.ExcludeFromResearch.

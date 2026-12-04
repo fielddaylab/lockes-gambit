@@ -436,11 +436,11 @@ namespace SpaceFab.Logging
 
             // Research
             SpacefabGame.Events
-                .Register(GameEvents.ResearchBegin, LogResearchBegin)
-                .Register<ActiveChamberKind>(GameEvents.ResearchChamberSelected, LogSelectChamber)
-                .Register<MaterialAsset>(GameEvents.ResearchGrabSample, LogGrabSample)
-                .Register<MaterialAsset>(GameEvents.ResearchDropSample, LogDropSample)
-                .Register<(ActiveChamberKind, ChamberSlotKind, MaterialAsset)>(GameEvents.ResearchPlaceSample, (data) => LogPlaceSample(data.Item1, data.Item2, data.Item3))
+                .Register(ResearchScriptTriggers.OnSetupComplete, LogResearchBegin)
+                .Register<ActiveChamberKind>(ResearchScriptTriggers.OnChamberSwitched, LogSelectChamber)
+                .Register<MaterialAsset>(ResearchScriptTriggers.OnSampleLifted, LogGrabSample)
+                .Register<MaterialAsset>(ResearchScriptTriggers.OnSampleDropped, LogDropSample)
+                .Register<(ActiveChamberKind, ChamberSlotKind, MaterialAsset)>(ResearchScriptTriggers.OnSlotFilled, (data) => LogPlaceSample(data.Item1, data.Item2, data.Item3))
                 .Register<int>(ResearchScriptTriggers.OnVoltageIncreased, LogIncreaseVoltage)
                 .Register<int>(ResearchScriptTriggers.OnVoltageDecreased, LogDecreaseVoltage)
                 .Register<int>(ResearchScriptTriggers.OnHeatIncreased, LogIncreaseHeat)

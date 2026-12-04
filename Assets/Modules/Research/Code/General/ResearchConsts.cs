@@ -14,7 +14,9 @@ namespace SpaceFab.Research
     {
         public static readonly StringHash32 OnSetupComplete = "OnSetupComplete";
         public static readonly StringHash32 OnSampleLifted = "OnSampleLifted";
+        public static readonly StringHash32 OnSampleDropped = "OnSampleDropped";
         public static readonly StringHash32 OnSlotFilled = "OnSlotFilled";
+
         public static readonly StringHash32 OnVoltageIncreased = "OnVoltageIncreased";
         public static readonly StringHash32 OnVoltageDecreased = "OnVoltageDecreased";
         public static readonly StringHash32 OnHeatIncreased = "OnHeatIncreased";
