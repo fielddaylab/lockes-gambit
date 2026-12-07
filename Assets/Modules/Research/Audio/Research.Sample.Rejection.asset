@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Research.Sample.Rejection
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: cdaff08d43f97452a95ec2dba27e2fde, type: 3}
+  - {fileID: 8300000, guid: b43fc443f26484d1e8aeb495b288acf1, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 0.3
+  VolumeMultiplier: 0.6
   Volume:
     Base: 1
     ModifierMin: 0

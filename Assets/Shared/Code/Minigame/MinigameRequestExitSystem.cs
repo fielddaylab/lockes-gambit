@@ -36,6 +36,9 @@ namespace SpaceFab {
                 case RequestState.Requested:
                     if (minigameInterfacer.Id == MinigameId.Research) {
                         Find.State<ResearchResultPanel>().Show();
+                        foreach (var slot in Find.Components<ResearchSlot>()) {
+                            ResearchSlotUtility.ClearSlot(Find.State<ChamberInterfacerState>(), slot, ChamberSlotKind.Primary);
+                        }
                         requestExitState.ExitRequestState = RequestState.Pending;
                     } else if (DisplayLeavePopup(minigameInterfacer.Id)) {
                         requestExitState.ExitRequestState = RequestState.Pending;

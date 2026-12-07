@@ -17,9 +17,9 @@ MonoBehaviour:
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 1
+  VolumeMultiplier: 0.4
   Volume:
-    Base: 0.2
+    Base: 1
     ModifierMin: 0
     ModifierMax: 0
   Pitch:
