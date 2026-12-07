@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using FieldDay.UI.Animation;
 using FieldDay.UI.Widgets;
+using FieldDay.Audio;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -53,6 +54,7 @@ namespace SpaceFab.UI {
             while (src.Value > 0) {
                 src.SetValue(src.Value - 1);
                 dst.SetValue(dst.Value - 1);
+                Sfx.Play("UI.Meter.Animation");
                 yield return 0.2f;
             }
         }

@@ -7,6 +7,7 @@ using FieldDay;
 using FieldDay.Scenes;
 using FieldDay.UI;
 using FieldDay.UI.Widgets;
+using FieldDay.Audio;
 using ScriptableBake;
 using SpaceFab.Save;
 using TMPro;
@@ -70,6 +71,7 @@ namespace SpaceFab.UI {
         }
 
         public IEnumerator FadeIn() {
+            Sfx.Play("UI.ResultPanel.Open");
             ContractPositionOffset.Offset0 = new Vector2(0, -60);
             HeaderPositionOffset.Offset0 = new Vector2(0, 60);
             yield return Routine.Combine(

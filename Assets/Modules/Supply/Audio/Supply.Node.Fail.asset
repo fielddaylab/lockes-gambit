@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: Supply.Node.Fail
   m_EditorClassIdentifier: 
   Samples:
-  - {fileID: 8300000, guid: c1d4e7972305448d58d9303df98e76e5, type: 3}
+  - {fileID: 8300000, guid: 92ee95f1cfc12479e92e8e0d598a90e6, type: 3}
   Stream: 
   PreloadSamples: 1
   UnloadAfterPlayback: 0
-  VolumeMultiplier: 1.5
+  VolumeMultiplier: 0.8
   Volume:
     Base: 1
     ModifierMin: 0

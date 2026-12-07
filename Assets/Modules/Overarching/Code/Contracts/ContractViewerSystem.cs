@@ -233,6 +233,7 @@ namespace SpaceFab.Overarching {
 
             yield return 0.1f;
 
+            Sfx.Play("Contract.Selection.Open");
             yield return layout.FadeInContextPanel();
             yield return 1;
 
