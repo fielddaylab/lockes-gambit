@@ -57,13 +57,33 @@ namespace FieldDay.Systems {
 
         private struct InternalSystemDefinition { // 12-16 bytes
 #if ENABLE_IL2CPP
-            public unsafe delegate*<float, void> Function;
+            // Stored as IntPtr, not delegate*<float, void>: the IL2CPP
+            // SerializationWeaver walks every field of every type in the player
+            // assemblies and hard-fails on function-pointer fields
+            // ("Function pointer types are not supported by the
+            // SerializationWeaver"), which blocks any IL2CPP target (WebGL).
+            // IntPtr is a plain primitive it accepts; Invoke() casts it back so
+            // the dispatch is still a direct calli, not a delegate.
+            public IntPtr Function;
 #else
             public SystemFunction Function;
 #endif // ENABLE_IL2CPP
             public int CategoryMask;
             public ushort PackedSystemMask;
             public ushort PackedPhaseMask;
+
+            /// <summary>
+            /// Invokes the system function. Inlined, so the IL2CPP path remains a
+            /// direct function-pointer call with no extra frame.
+            /// </summary>
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            public unsafe void Invoke(float deltaTime) {
+#if ENABLE_IL2CPP
+                ((delegate*<float, void>) (void*) Function)(deltaTime);
+#else
+                Function(deltaTime);
+#endif // ENABLE_IL2CPP
+            }
         }
 
         #endregion // Types
@@ -121,7 +141,7 @@ namespace FieldDay.Systems {
 
             ref InternalSystemDefinition systemDef = ref s_SystemDefinitions[sysIndex];
 #if ENABLE_IL2CPP
-            systemDef.Function = systemFunction;
+            systemDef.Function = (IntPtr) (void*) systemFunction;
 #else
             systemDef.Function = functionAsDelegate;
 #endif // ENABLE_IL2CPP
@@ -152,7 +172,7 @@ namespace FieldDay.Systems {
 
             int sysIndex = systemId.Index;
             ref InternalSystemDefinition sysDef = ref s_SystemDefinitions[sysIndex];
-            sysDef.Function = null;
+            sysDef.Function = default;
 
             GameLoopPhaseMask registeredPhases = PhaseBuckets.UnpackMask(sysDef.PackedPhaseMask);
             foreach(var phase in new PhaseBuckets.PhaseEnumerator(registeredPhases)) {
@@ -389,7 +409,7 @@ namespace FieldDay.Systems {
 #if DEVELOPMENT
                 try {
                     if (((categoryMask & sys.CategoryMask) != 0) & ((currentSystemMask & sys.PackedSystemMask) == 0)) {
-                        sys.Function(deltaTime);
+                        sys.Invoke(deltaTime);
                     }
                 } catch (Exception e) {
                     Log.Error("[SystemsMgr] Encountered exception when processing system '{0}'", s_SystemDebugNames[sysIndex]);
@@ -397,7 +417,7 @@ namespace FieldDay.Systems {
                 }
 #else
                 if (((categoryMask & sys.CategoryMask) != 0) & ((currentSystemMask & sys.PackedSystemMask) == 0)) {
-                    sys.Function(deltaTime);
+                    sys.Invoke(deltaTime);
                 }
 #endif // DEVELOPMENT
             }
