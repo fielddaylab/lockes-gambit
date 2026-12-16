@@ -84,6 +84,35 @@ namespace SpaceFab.Logging
 
         #region Game State
 
+        /// <summary>
+        /// OGD 1.0: game_segment carries the contract + level the event happened inside -- the
+        /// identity analysis groups on. Deliberately two short scalars: game_segment rides every
+        /// event, so each field is paid on every event. (The contract/minigame detail already
+        /// lives in game_state; this is the segment key, not a duplicate of it.)
+        /// </summary>
+        private void SubmitGameSegment()
+        {
+            using (var seg = m_Log.OpenGameSegment())
+            {
+                seg.Param("contract", m_CurrentContractId);
+                seg.Param("level", m_CurrentLevelId);
+            }
+        }
+
+        /// <summary>
+        /// OGD 1.0: player_history. Under schema 1.0 this rides the upload header once per
+        /// REQUEST (OGDLog.cs:745-747), not once per event -- but it repeats on every flush, so it
+        /// is held to two small cumulative counters that summarise prior play.
+        /// </summary>
+        private void SubmitPlayerHistory()
+        {
+            using (var h = m_Log.OpenUserData())
+            {
+                h.Param("sessions", m_SessionCount);
+                h.Param("contracts_done", m_ContractsCompleted);
+            }
+        }
+
         private void SubmitGameState()
         {
             m_JsonBuilder.Clear();
@@ -262,7 +291,10 @@ namespace SpaceFab.Logging
         {
             Log.Msg("[OGDLog] Assigning user code {0}", userCode);
             m_Log.SetUserId(userCode);
-            m_Log.NewEvent("session_start");
+            m_SessionCount++;
+            SubmitPlayerHistory();
+            SubmitGameSegment();
+            m_Log.NewEvent(OGDEventCodes.SessionStart, "session_start");
             m_Log.Initialize(CreateOGDConsts());
         }
 
@@ -326,6 +358,9 @@ namespace SpaceFab.Logging
         #region Logging Variables
 
         [NonSerialized] private string m_CurrentContractId;
+        [NonSerialized] private string m_CurrentLevelId;      // OGD 1.0 game_segment
+        [NonSerialized] private int m_SessionCount;           // OGD 1.0 player_history
+        [NonSerialized] private int m_ContractsCompleted;     // OGD 1.0 player_history
 
         #endregion // Logging Variables
 
@@ -367,19 +402,19 @@ namespace SpaceFab.Logging
 
         private void LogGameStart(bool fromResume)
         {
-            using (var e = m_Log.NewEvent("game_start")) {
+            using (var e = m_Log.NewEvent(OGDEventCodes.GameStart, "game_start")) {
                 e.Param("from_resume", fromResume);
             }
         }
 
         private void LogClickNewGame()
         {
-            m_Log.NewEvent("click_new_game");
+            m_Log.NewEvent(OGDEventCodes.ClickNewGame, "click_new_game");
         }
 
         private void LogClickResumeGame()
         {
-            m_Log.NewEvent("click_resume_game");
+            m_Log.NewEvent(OGDEventCodes.ClickResumeGame, "click_resume_game");
             SubmitGameState();
         }
 
@@ -387,7 +422,7 @@ namespace SpaceFab.Logging
 
         private void LogShipMenuDisplayed()
         {
-            using (m_Log.NewEvent("ship_menu_displayed")) { }
+            using (m_Log.NewEvent(OGDEventCodes.ShipMenuDisplayed, "ship_menu_displayed")) { }
         }
 
         private void LogAcceptContract(string contractId)
@@ -413,6 +448,7 @@ namespace SpaceFab.Logging
                 m_ContractLevels[contractId] = new Dictionary<Minigame, int>();
             }
             SubmitGameState();
+            SubmitGameSegment();
 
             m_JsonBuilder.Begin();
             foreach (var kvp in m_ContractLevels)
@@ -426,7 +462,7 @@ namespace SpaceFab.Logging
             }
             string levelsJson = m_JsonBuilder.End().ToString();
 
-            using (var e = m_Log.NewEvent("accept_contract"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.AcceptContract, "accept_contract"))
             {
                 e.Param("contract_id", contractId);
                 e.Param("contract_levels", levelsJson);
@@ -435,12 +471,12 @@ namespace SpaceFab.Logging
 
         private void LogOpenContractView()
         {
-            using (m_Log.NewEvent("open_contract_view")) { }
+            using (m_Log.NewEvent(OGDEventCodes.OpenContractView, "open_contract_view")) { }
         }
 
         private void LogStartSelectContract(string contractId)
         {
-            using (var e = m_Log.NewEvent("start_select_contract"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.StartSelectContract, "start_select_contract"))
             {
                 e.Param("contract_id", contractId);
             }
@@ -450,7 +486,7 @@ namespace SpaceFab.Logging
             m_CurrentContractId = contractId;
             SubmitGameState();
 
-            using (var e = m_Log.NewEvent("confirm_select_contract"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.ConfirmSelectContract, "confirm_select_contract"))
             {
                 e.Param("contract_id", contractId);
             }
@@ -458,7 +494,7 @@ namespace SpaceFab.Logging
 
         private void LogCancelSelectContract(string contractId)
         {
-            using (var e = m_Log.NewEvent("cancel_select_contract"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.CancelSelectContract, "cancel_select_contract"))
             {
                 e.Param("contract_id", contractId);
             }
@@ -534,7 +570,7 @@ namespace SpaceFab.Logging
         #region Research
         private void LogSelectResearch()
         {
-            using (m_Log.NewEvent("select_research")) { }
+            using (m_Log.NewEvent(OGDEventCodes.SelectResearch, "select_research")) { }
         }
 
         private void LogStartResearch()
@@ -542,7 +578,7 @@ namespace SpaceFab.Logging
             m_CurrentMinigame = Minigame.RESEARCH;
             SubmitGameState();
 
-            using (m_Log.NewEvent("start_research")) { }
+            using (m_Log.NewEvent(OGDEventCodes.StartResearch, "start_research")) { }
         }
 
         #endregion // Research
@@ -551,14 +587,14 @@ namespace SpaceFab.Logging
 
         private void LogSelectDesign()
         {
-            using (m_Log.NewEvent("select_design")) { }
+            using (m_Log.NewEvent(OGDEventCodes.SelectDesign, "select_design")) { }
         }
 
         private void LogStartDesign()
         {
             m_CurrentMinigame = Minigame.DESIGN;
             SubmitGameState();
-            using (m_Log.NewEvent("start_design")) { }
+            using (m_Log.NewEvent(OGDEventCodes.StartDesign, "start_design")) { }
         }
 
         private void LogDesignLevelBegin(GridStackConfig config)
@@ -627,7 +663,7 @@ namespace SpaceFab.Logging
                 gridJson = m_JsonBuilder.End().ToString();
             }
 
-            using (var e = m_Log.NewEvent("design_level_begin"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.DesignLevelBegin, "design_level_begin"))
             {
                 e.Param("initial_board_state", gridJson);
                 e.Param("inputs", string.Join(";", inputs.Select(coord => $"({coord.Item1},{coord.Item2})")));
@@ -663,7 +699,7 @@ namespace SpaceFab.Logging
                     throw new ArgumentException($"Unrecognized ToolbarButtonKind: {toolType}");
             }
 
-            using (var e = m_Log.NewEvent("select_tool"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.SelectTool, "select_tool"))
             {
                 e.Param("tool_id", toolId.ToString());
             }
@@ -700,7 +736,7 @@ namespace SpaceFab.Logging
 
             UpdateDesignGridState(new Vector2Int(coordinate.Row, coordinate.Col), tool);
 
-            using (var e = m_Log.NewEvent("fill_grid"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.FillGrid, "fill_grid"))
             {
                 e.Param("tool_id", toolId.ToString());
                 e.Param("x", coordinate.Row);
@@ -712,7 +748,7 @@ namespace SpaceFab.Logging
         private void LogStartTest(List<GridCoord> inputs, List<GridCoord> outputs, int rowIndex)
         {
             // TODO
-            using (var e = m_Log.NewEvent("start_test"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.StartTest, "start_test"))
             {
                 e.Param("inputs", string.Join(";", inputs.Select(coord => $"({coord.Row},{coord.Col})")));
                 e.Param("outputs", string.Join(";", outputs.Select(coord => $"({coord.Row},{coord.Col})")));
@@ -728,7 +764,7 @@ namespace SpaceFab.Logging
 
         private void LogTestSucceeded(int rowIndex)
         {
-            using (var e = m_Log.NewEvent("submission_succeeded"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.SubmissionSucceeded, "submission_succeeded"))
             {
                 e.Param("row_number", rowIndex);
             }
@@ -736,7 +772,7 @@ namespace SpaceFab.Logging
 
         private void LogTestFailed(int rowIndex)
         {
-            using (var e = m_Log.NewEvent("submission_failed"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.SubmissionFailed, "submission_failed"))
             {
                 e.Param("row_number", rowIndex); // need to confirm: are the rows of test suite always in the same order?
             }
@@ -744,7 +780,7 @@ namespace SpaceFab.Logging
 
         private void LogDesignComplete()
         {
-            m_Log.NewEvent("design_complete");
+            m_Log.NewEvent(OGDEventCodes.DesignComplete, "design_complete");
         }
 
         private void LogExitDesign()
@@ -753,7 +789,7 @@ namespace SpaceFab.Logging
             //m_DesignGrid = null;
             SubmitGameState();
 
-            using (m_Log.NewEvent("exit_design")) { }
+            using (m_Log.NewEvent(OGDEventCodes.ExitDesign, "exit_design")) { }
         }
 
         #endregion // Design
@@ -762,7 +798,7 @@ namespace SpaceFab.Logging
 
         private void LogSelectSupplyChain()
         {
-            using (m_Log.NewEvent("select_supply_chain")) { }
+            using (m_Log.NewEvent(OGDEventCodes.SelectSupplyChain, "select_supply_chain")) { }
         }
 
         private void LogStartSupplyChain()
@@ -770,7 +806,7 @@ namespace SpaceFab.Logging
             m_CurrentMinigame = Minigame.SUPPLY_CHAIN;
             SubmitGameState();
 
-            using (m_Log.NewEvent("start_supply_chain")) { }
+            using (m_Log.NewEvent(OGDEventCodes.StartSupplyChain, "start_supply_chain")) { }
         }
 
         #endregion // Supply Chain
@@ -779,7 +815,7 @@ namespace SpaceFab.Logging
 
         private void LogSelectFabrication()
         {
-            using (m_Log.NewEvent("select_fabrication")) { }
+            using (m_Log.NewEvent(OGDEventCodes.SelectFabrication, "select_fabrication")) { }
         }
         
         private void LogStartFabrication()
@@ -787,17 +823,17 @@ namespace SpaceFab.Logging
             m_CurrentMinigame = Minigame.FABRICATION;
             SubmitGameState();
 
-            using (m_Log.NewEvent("start_fabrication")) { }
+            using (m_Log.NewEvent(OGDEventCodes.StartFabrication, "start_fabrication")) { }
         }
 
         private void LogGenerateWafer()
         {
-            using (m_Log.NewEvent("generate_wafer")) { }
+            using (m_Log.NewEvent(OGDEventCodes.GenerateWafer, "generate_wafer")) { }
         }
 
         private void LogTimerStart()
         {
-            using (m_Log.NewEvent("timer_start")) { } ;
+            using (m_Log.NewEvent(OGDEventCodes.TimerStart, "timer_start")) { } ;
         }
 
         private void LogInstructionUpdated(string nextStation, bool isHidden)
@@ -817,7 +853,7 @@ namespace SpaceFab.Logging
         }
         */
         {
-            using (var e = m_Log.NewEvent("instruction_updated"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.InstructionUpdated, "instruction_updated"))
             {
                 e.Param("next_station", nextStation);
                 e.Param("is_hidden", false); // TODO: set default to false for now
@@ -826,7 +862,7 @@ namespace SpaceFab.Logging
 
         private void LogActivateStation(string stationId)
         {
-            using (var e = m_Log.NewEvent("activate_station"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.ActivateStation, "activate_station"))
             {
                 e.Param("station_id", stationId);
             }
@@ -849,7 +885,7 @@ namespace SpaceFab.Logging
           }
          */
         {
-            using (var e = m_Log.NewEvent("invalid_activation"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.InvalidActivation, "invalid_activation"))
             {
                 e.Param("station_id", stationIds.Item1);
                 e.Param("next_station", stationIds.Item2);
@@ -858,7 +894,7 @@ namespace SpaceFab.Logging
 
         private void LogStationComplete(string stationId, float accuracy, bool isAutomated)
         {
-            using (var e = m_Log.NewEvent("station_complete"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.StationComplete, "station_complete"))
             {
                 e.Param("station_id", stationId);
                 e.Param("accuracy", accuracy);
@@ -871,12 +907,15 @@ namespace SpaceFab.Logging
             m_CurrentMinigame = null;
             SubmitGameState();
 
-            using (m_Log.NewEvent("fabrication_complete")) { } ;
+            using (m_Log.NewEvent(OGDEventCodes.FabricationComplete, "fabrication_complete")) { } ;
+
+            m_ContractsCompleted++;
+            SubmitPlayerHistory();
         }
 
         private void LogUseAutomation(string stationId)
         {
-            using (var e = m_Log.NewEvent("use_automation"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.UseAutomation, "use_automation"))
             {
                 e.Param("station_id", stationId);
             }
@@ -884,7 +923,7 @@ namespace SpaceFab.Logging
 
         private void LogFabricationSuccess(float accuracy, float time, int productionCycles)
         {
-            using (var e = m_Log.NewEvent("fabrication_success"))
+            using (var e = m_Log.NewEvent(OGDEventCodes.FabricationSuccess, "fabrication_success"))
             {
                 e.Param("accuracy", accuracy);
                 e.Param("time", time);
@@ -896,12 +935,15 @@ namespace SpaceFab.Logging
 
         private void LogLevelMenuDisplayed()
         {
-            using (m_Log.NewEvent("level_menu_displayed")) { } ;
+            using (m_Log.NewEvent(OGDEventCodes.LevelMenuDisplayed, "level_menu_displayed")) { } ;
         }
 
         private void LogSelectLevel(string levelId)
         {
-            using (var e = m_Log.NewEvent("select_level"))
+            m_CurrentLevelId = levelId;
+            SubmitGameSegment();
+
+            using (var e = m_Log.NewEvent(OGDEventCodes.SelectLevel, "select_level"))
             {
                 e.Param("level_id", levelId);
             }
