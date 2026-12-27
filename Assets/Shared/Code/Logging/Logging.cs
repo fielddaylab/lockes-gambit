@@ -262,7 +262,7 @@ namespace SpaceFab.Logging
         {
             Log.Msg("[OGDLog] Assigning user code {0}", userCode);
             m_Log.SetUserId(userCode);
-            m_Log.NewEvent("session_start");
+            using (m_Log.NewEvent("session_start")) { }
             m_Log.Initialize(CreateOGDConsts());
         }
 
@@ -374,12 +374,12 @@ namespace SpaceFab.Logging
 
         private void LogClickNewGame()
         {
-            m_Log.NewEvent("click_new_game");
+            using (m_Log.NewEvent("click_new_game")) { }
         }
 
         private void LogClickResumeGame()
         {
-            m_Log.NewEvent("click_resume_game");
+            using (m_Log.NewEvent("click_resume_game")) { }
             SubmitGameState();
         }
 
@@ -744,7 +744,7 @@ namespace SpaceFab.Logging
 
         private void LogDesignComplete()
         {
-            m_Log.NewEvent("design_complete");
+            using (m_Log.NewEvent("design_complete")) { }
         }
 
         private void LogExitDesign()
