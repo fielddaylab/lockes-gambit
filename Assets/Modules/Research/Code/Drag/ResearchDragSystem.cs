@@ -4,6 +4,7 @@ using FieldDay.Physics;
 using FieldDay.Systems;
 using SpaceFab;
 using UnityEngine;
+using Input = OGD.Replay.ReplayInput;
 
 namespace SpaceFab.Research {
     /// <summary>

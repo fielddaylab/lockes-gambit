@@ -12,7 +12,8 @@
         "BeauData",
         "Unity.Timeline",
         "ScriptableBake",
-        "Unity.TextMeshPro"
+        "Unity.TextMeshPro",
+        "OGD.Log"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

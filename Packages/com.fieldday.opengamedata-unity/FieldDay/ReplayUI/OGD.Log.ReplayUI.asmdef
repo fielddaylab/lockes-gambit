@@ -1,0 +1,25 @@
+{
+    "name": "OGD.Log.ReplayUI",
+    "rootNamespace": "",
+    "references": [
+        "OGD.Log",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "OGD_HAS_UGUI"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.ugui",
+            "expression": "1.0.0",
+            "define": "OGD_HAS_UGUI"
+        }
+    ],
+    "noEngineReferences": false
+}

@@ -21,7 +21,8 @@
         "Unity.XR.OpenXR",
         "TinyIL.Mono",
         "Unity.Timeline",
-        "NativePrefetch"
+        "NativePrefetch",
+        "OGD.Log.ReplayUI"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

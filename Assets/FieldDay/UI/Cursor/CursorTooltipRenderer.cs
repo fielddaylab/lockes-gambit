@@ -10,6 +10,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using Input = OGD.Replay.ReplayInput;
 
 namespace FieldDay.UI {
     public sealed class CursorTooltipRenderer : MonoBehaviour, IOnGuiUpdate {

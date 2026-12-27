@@ -86,6 +86,10 @@ namespace FieldDay {
         /// Returns the current timestamp.
         /// </summary>
         static public long Timestamp() {
+            // double clicks are judged by this, so it has to read the same in a replay
+            if (OGD.Replay.OGDReplay.OwnsClock) {
+                return (long) (OGD.Replay.ReplayTime.timeAsDouble * Stopwatch.Frequency);
+            }
             return Stopwatch.GetTimestamp() - s_TimestampOffset;
         }
 

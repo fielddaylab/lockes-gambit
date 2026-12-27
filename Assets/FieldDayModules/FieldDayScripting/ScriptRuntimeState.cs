@@ -20,6 +20,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using Unity.IL2CPP.CompilerServices;
 using UnityEngine;
+using Time = OGD.Replay.ReplayTime;
 
 namespace FieldDay.Scripting {
     [SharedStateInitOrder(-10)]
@@ -67,7 +68,8 @@ namespace FieldDay.Scripting {
         internal VariantTableResolver ResolverOverride;
 
         // Randomization
-        internal System.Random Random = new System.Random();
+        // shared, so that seeding RNG for a replay covers scripts too
+        internal System.Random Random { get { return RNG.Instance; } }
 
         // Execution State
         internal int PauseDepth;

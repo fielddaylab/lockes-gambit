@@ -1194,7 +1194,7 @@ namespace FieldDay {
         /// Returns if the application is focused.
         /// </summary>
         static public bool IsFocused() {
-            return s_AppFocusState;
+            return OGD.Replay.OGDReplay.IsFocused(s_AppFocusState);
         }
 
         #endregion // Pausing

@@ -7,6 +7,7 @@ using SpaceFab.Fabrication.Stations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Input = OGD.Replay.ReplayInput;
 
 namespace SpaceFab.Fabrication.Microgames
 {

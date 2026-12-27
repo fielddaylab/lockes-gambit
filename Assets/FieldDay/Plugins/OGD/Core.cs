@@ -123,6 +123,7 @@ namespace OGD {
 
         internal struct Query {
             public string API;
+            public string Name; // the API without its arguments, which can hold a player code
             public StringBuilder ArgsBuilder;
             public int ArgCount;
 
@@ -133,6 +134,7 @@ namespace OGD {
         static internal Query NewQuery(string api) {
             Query query;
             query.API = api;
+            query.Name = api;
             query.ArgsBuilder = null;
             query.ArgCount = 0;
             query.Body = null;
@@ -143,6 +145,7 @@ namespace OGD {
         static internal Query NewQuery(string apiFormat, params string[] args) {
             Query query;
             query.API = string.Format(apiFormat, args);
+            query.Name = apiFormat;
             query.ArgsBuilder = null;
             query.ArgCount = 0;
             query.Body = null;
@@ -259,8 +262,20 @@ namespace OGD {
             request.ErrorHandler = errorHandler;
             request.UserData = userData;
 
-            AsyncOperation sent = uwr.SendWebRequest();
-            sent.completed += (a) => HandleUWRCompleted(uwr, request);
+            string replayChannel = "ogd:" + method + ":" + query.Name;
+            if (Replay.OGDReplay.IsPlaying) {
+                // A replay never contacts the server: it would overwrite the player's real save.
+                // The reply they got comes from the recording instead.
+                Replay.OGDReplay.AwaitSignal(replayChannel, (reply) => HandleReplayedReply(uwr, request, reply));
+            } else {
+                AsyncOperation sent = uwr.SendWebRequest();
+                sent.completed += (a) => {
+                    if (Replay.OGDReplay.IsRecording && request.WebRequest == uwr) {
+                        RecordReply(uwr, replayChannel);
+                    }
+                    HandleUWRCompleted(uwr, request);
+                };
+            }
 
             if (OnRequestSent != null) {
                 OnRequestSent(uwr, request.RetryCount);
@@ -288,7 +303,37 @@ namespace OGD {
             }
         }
 
+        static private bool IsFailed(UnityWebRequest uwr) {
+            return uwr.result == UnityWebRequest.Result.ProtocolError || uwr.result == UnityWebRequest.Result.ConnectionError;
+        }
+
+        // "1" or "0" for success, the http code, then the body or the error
+        static private void RecordReply(UnityWebRequest uwr, string channel) {
+            try {
+                bool failed = IsFailed(uwr);
+                Replay.OGDReplay.Signal(channel, (failed ? "0|" : "1|") + uwr.responseCode + "|" + (failed ? uwr.error : uwr.downloadHandler.text));
+            } catch (Exception e) {
+                // the player's save matters more than the recording
+                Debug.LogWarning("[OGD.Core] Couldn't record a reply: " + e.Message);
+            }
+        }
+
+        static private void HandleReplayedReply<T>(UnityWebRequest uwr, Request<T> request, string reply) {
+            string[] parts = reply.Split(new char[] { '|' }, 3);
+            int code;
+            int.TryParse(parts[1], out code);
+            HandleCompleted(uwr, request, parts[0] == "0", code, parts[2]);
+        }
+
         static private void HandleUWRCompleted<T>(UnityWebRequest uwr, Request<T> request) {
+            if (request.WebRequest != uwr)
+                return;
+
+            bool failed = IsFailed(uwr);
+            HandleCompleted(uwr, request, failed, (int) uwr.responseCode, failed ? uwr.error : uwr.downloadHandler.text);
+        }
+
+        static private void HandleCompleted<T>(UnityWebRequest uwr, Request<T> request, bool failed, int responseCode, string text) {
             if (request.WebRequest != uwr)
                 return;
 
@@ -302,11 +347,11 @@ namespace OGD {
             request.ErrorHandler = null;
 
             using (uwr) {
-                if (uwr.result == UnityWebRequest.Result.ProtocolError || uwr.result == UnityWebRequest.Result.ConnectionError) {
-                    InvokeErrorResponse(uwr, new Error(ReturnStatus.Error_Network, uwr.error, (int)uwr.responseCode), userData, errorHandler);
+                if (failed) {
+                    InvokeErrorResponse(uwr, new Error(ReturnStatus.Error_Network, text, responseCode), userData, errorHandler);
                 } else {
                     try {
-                        T response = JsonUtility.FromJson<T>(uwr.downloadHandler.text);
+                        T response = JsonUtility.FromJson<T>(text);
                         if (handler != null) {
                             Error e = handler(response, userData);
                             if (e.Status != ReturnStatus.Success) {

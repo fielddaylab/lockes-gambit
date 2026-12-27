@@ -6,6 +6,7 @@ using System.Runtime.InteropServices;
 using BeauUtil;
 using UnityEngine;
 using BeauUtil.Debugger;
+using Input = OGD.Replay.ReplayInput;
 
 namespace FieldDay.HID {
     static public class CursorUtility {

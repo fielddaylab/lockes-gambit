@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Input = OGD.Replay.ReplayInput;
 
 namespace FieldDay.HID {
     public enum PointerInputMode : byte {
@@ -159,6 +160,32 @@ namespace FieldDay.HID {
                 Log.Msg("[ExposedPointerInputModule] Text edit focus changed to '{0}'", inputField);
                 OnTextEditFocusChanged?.Invoke(inputField);
             }
+
+            RecordTypedText();
+        }
+
+        // Text fields read the keyboard through IMGUI events, which can't be replayed, so the resulting text is recorded instead.
+        private TMP_InputField m_RecordedField;
+        private string m_RecordedText;
+
+        private void RecordTypedText() {
+            if (!OGD.Replay.OGDReplay.IsRecording) {
+                return;
+            }
+
+            if (!ReferenceEquals(m_RecordedField, m_EditingText)) {
+                m_RecordedField = m_EditingText;
+                m_RecordedText = m_EditingText ? m_EditingText.text : null;
+            } else if (m_EditingText && m_EditingText.text != m_RecordedText) {
+                m_RecordedText = m_EditingText.text;
+                OGD.Replay.OGDReplay.Signal("text", OGD.Replay.OGDReplay.MaskText(m_RecordedText));
+            }
+        }
+
+        private void ReplayTypedText(string text) {
+            if (m_EditingText) {
+                m_EditingText.text = text;
+            }
         }
 
         protected override void Awake() {
@@ -171,6 +198,7 @@ namespace FieldDay.HID {
             }
 
             m_LastKnownMousePosition = Input.mousePosition;
+            OGD.Replay.OGDReplay.OnSignal("text", ReplayTypedText);
         }
 
         public override void ActivateModule() {

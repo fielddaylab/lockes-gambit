@@ -10,6 +10,7 @@ using FieldDay.Audio;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Input = OGD.Replay.ReplayInput;
 
 namespace SpaceFab.Supply {
     public sealed class SupplyHoverSystem : SystemComponent {

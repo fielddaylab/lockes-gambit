@@ -12,6 +12,7 @@ using FieldDay.UI;
 using NativeUtils;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Input = OGD.Replay.ReplayInput;
 
 namespace FieldDay.HID {
     public sealed class InputMgr {
@@ -327,6 +328,10 @@ namespace FieldDay.HID {
                 m_NullInputStream = m_ExposedInputModule.gameObject.AddComponent<NullInputStream>();
             }
 
+            if (m_DefaultInputModule) {
+                m_DefaultInputModule.inputOverride = OGD.Replay.ReplayUIInput.For(m_DefaultInputModule);
+            }
+
             GameLoop.OnGuiEvent.Register(OnGui);
 
             NativeInput.Initialize();
@@ -434,7 +439,7 @@ namespace FieldDay.HID {
             Assert.True(m_EventPauseCounter > 0, "Unbalanced Pause Resume Raycasts.");
             if (m_EventPauseCounter-- == 1) {
                 if (m_DefaultInputModule) {
-                    m_DefaultInputModule.inputOverride = null;
+                    m_DefaultInputModule.inputOverride = OGD.Replay.ReplayUIInput.For(m_DefaultInputModule);
                 }
                 NativeInput.SetEventSystemEnabled(true);
             }
@@ -447,7 +452,7 @@ namespace FieldDay.HID {
 
                 if (debugPaused) {
                     if (m_DefaultInputModule) {
-                        m_DefaultInputModule.inputOverride = null;
+                        m_DefaultInputModule.inputOverride = OGD.Replay.ReplayUIInput.For(m_DefaultInputModule);
                     }
                     NativeInput.SetEventSystemEnabled(true);
                 } else {

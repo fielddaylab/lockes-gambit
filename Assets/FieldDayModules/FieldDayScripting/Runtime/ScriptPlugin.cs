@@ -11,6 +11,7 @@ using FieldDay.Vox;
 using Leaf;
 using Leaf.Runtime;
 using UnityEngine;
+using Time = OGD.Replay.ReplayTime;
 
 namespace FieldDay.Scripting {
     public sealed class ScriptPlugin : ILeafPlugin<ScriptNode>, ILeafPlugin, ILeafVariableAccess {
@@ -351,7 +352,7 @@ namespace FieldDay.Scripting {
                 }
 
                 if (voxHandle.IsValid) {
-                    while (VoxUtility.IsLoading(voxHandle)) {
+                    while (!OGD.Replay.OGDReplay.Gate("vox-load", !VoxUtility.IsLoading(voxHandle))) {
                         yield return null;
                     }
 
@@ -439,12 +440,12 @@ namespace FieldDay.Scripting {
                     if (hadVox) {
                         float voiceReleaseTime = thread.GetVoxReleaseTime();
                         if (voiceReleaseTime > 0) {
-                            while (VoxUtility.IsPlaying(voxHandle) && VoxUtility.GetPlaybackPosition(voxHandle) < voiceReleaseTime) {
+                            while (!OGD.Replay.OGDReplay.Gate("vox-end", !(VoxUtility.IsPlaying(voxHandle) && VoxUtility.GetPlaybackPosition(voxHandle) < voiceReleaseTime), true)) {
                                 yield return null;
                             }
                             thread.ReleaseVox();
                         } else {
-                            while (VoxUtility.IsPlaying(voxHandle)) {
+                            while (!OGD.Replay.OGDReplay.Gate("vox-end", !VoxUtility.IsPlaying(voxHandle), true)) {
                                 yield return null;
                             }
                         }

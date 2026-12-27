@@ -3,6 +3,7 @@ using BeauUtil;
 using BeauUtil.Variants;
 using Leaf.Runtime;
 using UnityEngine;
+using Time = OGD.Replay.ReplayTime;
 
 namespace FieldDay.Scripting {
     static public class DefaultLeaf {

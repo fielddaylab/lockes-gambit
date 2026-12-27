@@ -5,6 +5,8 @@ using FieldDay.Debugging;
 using FieldDay.HID;
 using UnityEngine;
 using UnityEngine.UI;
+using Input = OGD.Replay.ReplayInput;
+using Time = OGD.Replay.ReplayTime;
 
 namespace FieldDay.UI {
     public class HintedCursor : MonoBehaviour, IOnGuiUpdate {

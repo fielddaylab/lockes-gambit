@@ -14,6 +14,7 @@ using FieldDay.Debugging;
 using SpaceFab.Comic;
 using FieldDay.Assets;
 using FieldDay.UI.Widgets;
+using Time = OGD.Replay.ReplayTime;
 
 namespace SpaceFab.Title
 {

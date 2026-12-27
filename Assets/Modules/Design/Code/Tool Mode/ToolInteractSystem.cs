@@ -5,6 +5,7 @@ using SpaceFab.Design.Visuals;
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using Input = OGD.Replay.ReplayInput;
 
 namespace SpaceFab.Design {
     /// <summary>

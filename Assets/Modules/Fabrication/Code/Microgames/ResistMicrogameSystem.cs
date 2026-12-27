@@ -7,6 +7,7 @@ using SpaceFab.Fabrication.Stations;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Time = OGD.Replay.ReplayTime;
 
 namespace SpaceFab.Fabrication.Microgames
 {

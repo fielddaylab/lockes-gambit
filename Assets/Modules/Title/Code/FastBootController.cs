@@ -49,7 +49,7 @@ namespace SpaceFab.Title
 
         private IEnumerator PreloadNextScene() {
             Game.Scenes.QueueSceneFilePreload(NextScene);
-            while(!Game.Scenes.AreQueuedSceneFilesReady()) {
+            while(!Game.Scenes.AreQueuedSceneFilesReady() || OGD.Replay.ReplayLauncher.IsPreparing) {
                 yield return null;
             }
 

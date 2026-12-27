@@ -2,6 +2,7 @@ using FieldDay;
 using FieldDay.Audio;
 using FieldDay.Rendering;
 using UnityEngine;
+using Input = OGD.Replay.ReplayInput;
 
 namespace SpaceFab.Fabrication.Microgames
 {
