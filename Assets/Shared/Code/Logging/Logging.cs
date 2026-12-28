@@ -64,7 +64,9 @@ namespace SpaceFab.Logging
 
         #region Inspector
         [SerializeField, Required] private string m_AppId = "SPACEFAB";
-        [SerializeField, Required] private string m_AppVersion;
+        // Defaulted so a component whose serialized value was never filled in cannot post an empty
+        // app_version. The shipped Boot.prefab carries the real value; this is only a backstop.
+        [SerializeField, Required] private string m_AppVersion = "1.0";
         [SerializeField] private FirebaseConsts m_Firebase;
         [SerializeField] private bool m_Testing;
 
@@ -237,6 +239,16 @@ namespace SpaceFab.Logging
 #endif // DEVELOPMENT
 
             m_Log = new OGDLog(CreateOGDConsts(), new OGDLog.MemoryConfig(2048 * 2, Unsafe.KiB * 64, 256));
+
+            // The deployed logger at ogdlogger.fielddaylab.wisc.edu only implements the v0.1
+            // request format: it reads every session field (app_version, log_version, session_id,
+            // user_id, app_branch) from the QUERY STRING and each event's index as
+            // "event_sequence_index". OGD-Unity 3.0.0-rc1 defaults to schema v1.0, which puts those
+            // fields in the POST body and names the index "session_sequence_index" instead, so the
+            // server found no app_version and answered "No app_version" to every upload -- a 200
+            // whose body is an error, which the client counts as a successful upload. Nothing this
+            // game logged was ever stored. Pin the schema to v0.1 until the server speaks v1.0.
+            m_Log.SetSchemaVersion(OGDSchemaVersion.V0_1);
 
             if (!string.IsNullOrEmpty(m_Firebase.ApiKey))
             {

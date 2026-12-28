@@ -619,7 +619,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_AppId: SPACEFAB
-  m_AppVersion: 0.1
+  m_AppVersion: 1.0
   m_Firebase:
     ApiKey: AIzaSyDALfC2i5zGEPvjKS5obUEFi-xXgPJqXk8
     ProjectId: 'lockes-gambit '
